@@ -1,0 +1,285 @@
+/* Shared styles for every page of loganrosson.github.io.
+   Headings are set in Besley, text in Libre Franklin (both loaded from Google Fonts in each page's <head>).
+   The home page keeps the CSS for its drawings (skyline, Fuji, sea, weather) in its own <style> block. */
+
+:root {
+  --bg: #ffffff; --surface: #ffffff; --text: #15211b; --muted: #56655c; --line: #d8dfda;
+  --accent: #29714f; --accent-soft: #e4f0e9; --chip: #f1f4f2; --on-accent: #ffffff; --sun: #e2573a;
+  --display-font: 'Besley', Georgia, 'Times New Roman', serif;
+  --body-font: 'Libre Franklin', 'Franklin Gothic Medium', 'Helvetica Neue', Arial, sans-serif;
+  --date-col: 200px;   /* the left column of the experience, community, education and skills lists */
+}
+/* Dark mode is off, so everyone sees the light version. To bring it back, delete every " and (max-width: 0px)" in this
+   file and in index.html, and the color-scheme line in each page's <head>. */
+@media (prefers-color-scheme: dark) and (max-width: 0px) {
+  :root { --bg: #0c1411; --surface: #121d18; --text: #e5ede8; --muted: #94a79b; --line: #1f2e27;
+    --accent: #86c9a0; --accent-soft: #16291f; --chip: #18261f; --on-accent: #0c1411; --sun: #e6e3d3; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 var(--body-font); }
+img, svg { max-width: 100%; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p, li, dd, figcaption { text-wrap: pretty; }
+
+/* ---- Page width. From 1500px wide the content scales up a little, and from 1700px the column gets wider.
+   --colw and --z also keep the home page's margin drawings clear of the column. ---- */
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; zoom: var(--z, 1); }
+@media (min-width: 1500px) { :root { --z: 1.06; } }
+@media (min-width: 1700px) { :root { --colw: 1240px; } .wrap { max-width: 1240px; } }
+@media (min-width: 2000px) { :root { --z: 1.1; } }
+@media (min-width: 2250px) { :root { --z: 1.15; } }
+
+/* ---- Links: underlined, green. Headings that are links stay ink-colored and underline on hover. ---- */
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+::selection { background: #cfe5d8; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 20; padding: 8px 12px; border-radius: 4px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 15px; text-decoration: none; }
+.skip:focus { top: 10px; }
+
+/* ---- The one button on the site (the resume). Everything else is a plain link. ---- */
+.btn { display: inline-block; padding: 10px 18px 11px; border-radius: 4px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 15.5px; line-height: 1.3; text-decoration: none; }
+.btn:hover { background: color-mix(in srgb, var(--accent) 84%, #000); }
+.btn:focus-visible { outline-offset: 2px; }
+
+/* ---- Menu ---- */
+nav { position: relative; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-top: 17px; padding-bottom: 15px; }
+nav .brand { font: 600 19px/1.3 var(--display-font); color: var(--text); text-decoration: none; }
+nav ul { display: flex; gap: 28px; list-style: none; padding: 0; margin-left: auto; }
+nav ul a { color: var(--text); font-size: 15.5px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+nav ul a:hover, nav ul a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--accent); text-underline-offset: .4em; }
+
+/* ---- Headings ---- */
+h1 { font: 500 clamp(34px, 4.6vw, 50px)/1.08 var(--display-font); letter-spacing: -.015em; }
+h2 { font: 500 clamp(27px, 3.2vw, 33px)/1.15 var(--display-font); letter-spacing: -.01em; margin-bottom: 32px; }
+h3 { font: 500 22px/1.25 var(--display-font); letter-spacing: -.005em; }
+.meta { color: var(--muted); font-size: 15px; }
+
+/* ---- Pictures: a hairline frame, so light screenshots don't melt into the page ---- */
+.shot { display: block; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; background: var(--chip); }
+.shot img, .shot svg { display: block; width: 100%; height: auto; }
+
+/* =====================================================================================================
+   Home page
+   ===================================================================================================== */
+header.hero { position: relative; overflow: hidden; padding: 76px 0 212px; border-bottom: 1px solid var(--line); }
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) 244px; gap: 28px 64px; align-items: start; }
+.hero h1 { font-size: clamp(46px, 8.4vw, 92px); line-height: .98; letter-spacing: -.025em; margin-bottom: 8px; }
+.portrait { grid-column: 2; grid-row: 1 / span 2; margin-top: 14px; }
+.hero .lead { font-size: clamp(18px, 1.55vw, 20px); line-height: 1.55; max-width: 34em; margin-bottom: 14px; }
+.hero .lead + .hero-links { margin-top: 30px; }
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-weight: 500; }
+.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; }
+
+main > section { padding: 68px 0; }
+
+/* Projects. Size says how much there is to read: the first has a full case study and gets the full width,
+   the next two have case studies, the three after that are code on GitHub. */
+.proj { position: relative; }
+.proj h3 { margin: 18px 0 4px; }
+.proj h3 a { color: var(--text); text-decoration: none; }
+.proj:hover h3 a, .proj h3 a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
+.proj h3 a:focus-visible { outline: none; }
+.proj:has(.stretch:focus-visible) .shot { outline: 2px solid var(--accent); outline-offset: 3px; }
+.proj:hover .shot { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.proj .stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; }   /* the whole entry opens the project */
+.proj .links a { position: relative; z-index: 2; }                                  /* ...except its own links */
+.proj .meta { margin-bottom: 10px; }
+.proj p { font-size: 16px; line-height: 1.55; }
+.proj p + p { margin-top: 10px; }
+.proj .stack { color: var(--muted); font-size: 14.5px; }
+.proj .links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 14px; font-size: 15.5px; font-weight: 500; }
+.proj-lead .proj-text { display: grid; grid-template-columns: 5fr 7fr; gap: 12px 48px; margin-top: 24px; }
+.proj-lead h3 { font-size: clamp(24px, 2.9vw, 31px); line-height: 1.15; margin: 0 0 8px; }
+.proj-lead p { font-size: 17px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 48px; margin-top: 72px; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 36px; margin-top: 72px; }
+.pair .shot img, .trio .shot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+.trio h3 { font-size: 19.5px; }
+.trio p { font-size: 15.5px; }
+.more { display: grid; grid-template-columns: 5fr 7fr; gap: 20px 48px; margin-top: 72px; padding-top: 34px; border-top: 1px solid var(--line); }
+.more h3 { margin-bottom: 8px; }
+.more p { font-size: 16px; }
+.more p + p { margin-top: 12px; font-weight: 500; }
+.mini { list-style: none; padding: 0; columns: 2; column-gap: 40px; font-size: 15.5px; line-height: 1.5; }
+.mini li { break-inside: avoid; margin-bottom: 16px; }
+.mini a, .mini b { font-weight: 600; }
+.mini span { display: block; color: var(--muted); }
+
+/* Experience, community, education: dates on the left, the rest on the right. */
+.ledger { display: grid; gap: 36px; }
+.entry { display: grid; grid-template-columns: var(--date-col) minmax(0, 1fr); gap: 2px 40px; }
+.entry .when { color: var(--muted); font-size: 15.5px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.entry h3 { font: 600 18px/1.4 var(--body-font); letter-spacing: 0; }
+.entry .org { color: var(--muted); font-size: 16px; margin-bottom: 8px; }
+.entry .what > p:not(.org), .entry ul { max-width: 43em; }
+.entry ul { padding-left: 1.15em; }
+.entry li { margin-bottom: 6px; }
+.entry li::marker { color: var(--muted); }
+
+/* Skills: the same two columns, as plain lists. */
+.skills { display: grid; gap: 14px; }
+.skills > div { display: grid; grid-template-columns: var(--date-col) minmax(0, 1fr); gap: 2px 40px; }
+.skills dt { font-weight: 600; }
+.skills dd { max-width: 43em; }
+
+/* ---- Footer ---- */
+footer { border-top: 1px solid var(--line); padding: 56px 0 72px; color: var(--muted); font-size: 15.5px; }
+footer .hello { margin-bottom: 14px; }
+footer .hello a { font: 500 clamp(23px, 3.6vw, 36px)/1.2 var(--display-font); letter-spacing: -.01em; color: var(--text); text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .22em; overflow-wrap: anywhere; }
+footer .hello a:hover { color: var(--accent); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 26px; font-weight: 500; margin-bottom: 26px; }
+
+/* =====================================================================================================
+   Case studies and the About page. Text keeps a comfortable reading width; pictures and tables use the full column.
+   ===================================================================================================== */
+.read > p, .read > h1, .read section > p, .read section > h2, .read section > h3, .read section > ul, .read section > ol,
+.read .split > div > p { max-width: 43rem; }
+.back { display: inline-block; margin-bottom: 28px; font-size: 15.5px; font-weight: 500; }
+header.case { padding: 56px 0 8px; }
+header.case .meta { margin-bottom: 10px; font-size: 15.5px; }
+header.case h1 { margin-bottom: 18px; max-width: 16em; }
+.lead { font-size: 19.5px; line-height: 1.5; }
+header.case .lead { margin-bottom: 30px; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 32px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--muted); font-size: 14.5px; }
+.facts dd { font-weight: 500; line-height: 1.4; margin-top: 2px; }
+.stack { color: var(--muted); font-size: 15px; }
+header.case .stack { margin-top: 16px; }
+.read figure { margin: 36px 0; }
+.read figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 5px; background: var(--chip); }
+.read figure.narrow { max-width: 520px; }
+figcaption { color: var(--muted); font-size: 15px; margin-top: 10px; max-width: 43rem; }
+.read section { padding: 44px 0 0; }
+.read section h2 { margin-bottom: 16px; }
+.read section h3 { font: 600 19px/1.35 var(--body-font); letter-spacing: 0; margin: 34px 0 8px; }
+.read section p, .read section ul, .read section ol { margin-bottom: 16px; }
+.read li { margin-bottom: 7px; }
+.read ul, .read ol { padding-left: 1.2em; }
+.read b { font-weight: 600; }
+.tally { font-weight: 500; }
+.table { width: 100%; border-collapse: collapse; font-size: 15.5px; margin: 8px 0 22px; border-top: 1px solid var(--text); border-bottom: 1px solid var(--line); }
+.table th, .table td { text-align: left; padding: 10px 16px 10px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.table thead th { border-top: 0; font-weight: 600; font-size: 14.5px; }
+.table td:first-child { font-weight: 500; width: 38%; }
+.table:has(.n) td:first-child { width: auto; }
+.table tfoot td { font-weight: 600; border-top: 1px solid var(--text); }
+.table .n { text-align: right; font-variant-numeric: tabular-nums; width: 5.5em; padding-right: 0; }
+.table td:last-child, .table th:last-child { padding-right: 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; background: var(--chip); padding: 1px 5px; border-radius: 3px; }
+.note { color: var(--muted); font-size: 15.5px; padding-top: 14px; border-top: 1px solid var(--line); margin-top: 26px; }
+.next { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin: 40px 0 0; font-weight: 500; }
+.read section > .next { max-width: none; margin-bottom: 0; }
+.read + footer, main + footer { margin-top: 72px; }
+
+/* About page */
+.about-head { display: grid; grid-template-columns: minmax(0, 1fr) 244px; gap: 28px 64px; align-items: start; max-width: none; }
+.about-head h1 { margin-bottom: 18px; }
+.about-head .lead { max-width: 33em; }
+.about-head img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; }
+.about section h2 { font-size: 25px; margin-bottom: 10px; }
+ul.fun { padding-left: 1.2em; }
+.split.has-photo { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px 56px; align-items: start; max-width: none; }
+.photos { margin: 4px 0 0; }
+.photos .frame { position: relative; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; background: var(--chip); cursor: pointer; }
+.photos .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; opacity: 0; transition: opacity .9s ease; }
+.photos .frame img.on { opacity: 1; }
+.photos .dots { display: flex; gap: 8px; margin-top: 12px; }
+.photos .dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: var(--line); cursor: pointer; }
+.photos .dots button.on { background: var(--accent); }
+.photos figcaption { margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .photos .frame img { transition: none; } }
+/* The skiing photo runs across the bottom of the page and fades into the footer. */
+.snow { margin: 64px 0 0; }
+.snow img { display: block; width: 100%; height: clamp(280px, 34vw, 720px); object-fit: cover; object-position: 50% 50%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%, #000 88%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 24%, #000 88%, transparent 100%); }
+.about footer { margin-top: 0; border-top: 0; padding-top: 24px; }
+
+/* Thesis page: what's done and what's next, side by side */
+.status { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; }
+.read .status h3 { margin-top: 0; }
+.status ul { padding-left: 1.15em; font-size: 16px; }
+/* Hand-drawn pipeline diagram, in the same sketch style as the home page */
+.diagram { border: 1px solid var(--line); border-radius: 5px; padding: 18px 16px 10px; color: color-mix(in srgb, var(--muted) 80%, var(--text)); }
+.diagram svg { display: block; width: 100%; height: auto; }
+.diagram .paper { fill: var(--chip); }
+.diagram .hi { fill: var(--accent-soft); stroke: var(--accent); }
+.diagram .hiline { stroke: var(--accent); }
+.diagram .lbl { fill: var(--text); stroke: none; font: 600 11px/1 var(--body-font); }
+.diagram .lbl.small { fill: var(--muted); font-weight: 500; font-size: 9.5px; }
+.diagram .lbl.tag { fill: var(--accent); font-size: 9px; letter-spacing: .04em; }
+
+/* Results bars on the chatbot page */
+.bar { display: flex; height: 6px; margin-top: 7px; background: var(--chip); max-width: 280px; }
+.bar i { display: block; height: 100%; }
+.bar .g { background: var(--accent); }
+.bar .w { background: #c98a1b; }
+.bar .o { background: var(--line); }
+
+/* 404 page */
+body.notfound { min-height: 100vh; display: flex; flex-direction: column; }
+body.notfound main { flex: 1; display: grid; align-items: center; padding: 56px 0; }
+body.notfound main .wrap { width: 100%; }
+.lost { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px 48px; align-items: center; max-width: 760px; }
+.lost svg { width: 200px; height: auto; color: var(--muted); }
+.lost .paper { fill: var(--surface); }
+.lost .sea { fill: var(--bg); }
+.lost h1 { margin: 6px 0 14px; }
+.lost p { max-width: 30em; }
+.lost .next { margin-top: 24px; }
+body.notfound footer { padding: 28px 0 40px; }
+
+/* =====================================================================================================
+   Smaller screens
+   ===================================================================================================== */
+@media (max-width: 900px) {
+  .trio { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 32px; }
+  .trio h3 { font-size: 21px; }
+  .trio p { font-size: 16px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  body { font-size: 16.5px; }
+  .wrap { padding: 0 20px; }
+  nav ul { gap: 20px; }
+  header.hero { padding: 40px 0 150px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+  .hero h1 { margin-bottom: 0; }
+  .portrait { grid-column: auto; grid-row: auto; order: -1; width: 132px; margin-top: 0; }
+  main > section { padding: 60px 0; }
+  h2 { margin-bottom: 24px; }
+  .proj-lead .proj-text, .pair, .trio, .more { grid-template-columns: 1fr; }
+  .pair, .trio, .more { margin-top: 52px; gap: 48px; }
+  .more { gap: 22px; }
+  .mini { columns: 1; }
+  .entry, .skills > div { grid-template-columns: 1fr; }
+  .entry .when { order: 2; padding: 0; }
+  .entry .what { display: contents; }
+  .entry h3 { order: 1; }
+  .entry .org { order: 3; }
+  .entry .what > :not(h3):not(.org) { order: 4; }
+  .ledger { gap: 30px; }
+  header.case { padding-top: 36px; }
+  .lead { font-size: 18px; }
+  .about-head, .split.has-photo { grid-template-columns: 1fr; }
+  .about-head img { order: -1; width: 132px; }
+  .split.has-photo .photos { max-width: 520px; }
+  .status { grid-template-columns: 1fr; }
+  .table { font-size: 15px; }
+  .table td:first-child { width: 44%; }
+  /* on a phone the diagram keeps a readable size and scrolls sideways instead of shrinking */
+  .diagram { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .diagram svg { min-width: 640px; max-width: none; }
+  .lost { grid-template-columns: 1fr; }
+  .lost svg { width: 150px; }
+  .snow { margin-top: 44px; }
+}
+@media (min-width: 1700px) {
+  .hero-grid, .about-head { grid-template-columns: minmax(0, 1fr) 280px; }
+  .split.has-photo { grid-template-columns: minmax(0, 1fr) 380px; }
+}

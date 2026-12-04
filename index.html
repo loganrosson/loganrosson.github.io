@@ -13,13 +13,13 @@
 })();
 </script>
 <title>Logan Rosson | Information Systems</title>
-<meta name="description" content="Logan Rosson: Information Systems (Honors) student at the University of Utah, graduating May 2027. Work at the intersection of business and technology: Python, SQL, Salesforce, IT support and data projects.">
+<meta name="description" content="Logan Rosson is an Information Systems (Honors) student at the University of Utah, graduating May 2027. Projects and case studies in Python, SQL and Salesforce, plus IT support experience.">
 <meta name="author" content="Logan Rosson">
 <link rel="canonical" href="https://loganrosson.github.io/">
-<meta name="theme-color" content="#f4f7f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1411" media="(prefers-color-scheme: dark) and (max-width: 0px)">
-<meta name="theme-color" content="#f4f7f5">
-<!-- Dark mode is off, so everyone sees the light version. To bring it back, delete every " and (max-width: 0px)" in this file and the color-scheme line below. -->
+<meta name="theme-color" content="#ffffff">
+<!-- Dark mode is off, so everyone sees the light version. To bring it back, delete every " and (max-width: 0px)" in this file and in site.css, and the color-scheme line below. -->
 <meta name="color-scheme" content="only light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -27,11 +27,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://loganrosson.github.io/">
 <meta property="og:title" content="Logan Rosson | Information Systems">
-<meta property="og:description" content="Information Systems (Honors) student at the University of Utah, graduating May 2027. Work at the intersection of business and technology: Python, SQL, Salesforce and data projects.">
+<meta property="og:description" content="Information Systems (Honors) student at the University of Utah, graduating May 2027. Projects and case studies in Python, SQL and Salesforce.">
 <meta property="og:image" content="https://loganrosson.github.io/img/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logan Rosson, Professional Portfolio. Information Systems (Honors), University of Utah.">
+<meta property="og:image:alt" content="Logan Rosson. Information Systems (Honors), University of Utah.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="google-site-verification" content="4dhxPQzFCLl_Y_M3VXUpLvwbZTjqgn4rkAOuGA9gQUo">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Logan Rosson","url":"https://loganrosson.github.io/","image":"https://loganrosson.github.io/img/portrait.webp","email":"mailto:loganrosson@gmail.com","jobTitle":"Information Systems (Honors) student","affiliation":{"@type":"CollegeOrUniversity","name":"University of Utah, David Eccles School of Business"},"address":{"@type":"PostalAddress","addressLocality":"Salt Lake City","addressRegion":"UT"},"sameAs":["https://github.com/loganrosson","https://www.linkedin.com/in/logan-rosson"]}</script>
@@ -39,29 +39,11 @@
 (function(){ var m=/[?&]sky=([1-4])/.exec(location.search); document.documentElement.dataset.sky=m?m[1]:String(1+Math.floor(Math.random()*4)); })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;600&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <style>
-  :root {
-    --bg: #f7f7f5; --surface: #ffffff; --text: #16181d; --muted: #5b6270; --line: #e3e4e8;
-    --accent: #be0000; --accent-soft: #fbeaea; --chip: #f0f1f4; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 4px 16px rgba(16,24,40,.06);
-  }
-  @media (prefers-color-scheme: dark) and (max-width: 0px) {
-    :root { --bg: #0f1115; --surface: #171a21; --text: #e9ebef; --muted: #a2a9b6; --line: #262b35;
-      --accent: #ff5a5a; --accent-soft: #2a1717; --chip: #212631; --shadow: none; }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
-  a { color: inherit; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-  nav .brand { font-weight: 700; text-decoration: none; }
-  nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
-  nav ul a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; }
-  nav ul a:hover { color: var(--text); }
-  header.hero { padding: 72px 0 120px; position: relative; overflow: hidden; }
-  header.hero .wrap { position: relative; z-index: 1; }
+  /* The drawings on this page: the Tokyo skyline and clouds in the header, Mt. Fuji and the Shinkansen under Experience,
+     the sea under Education, the seasonal weather and the narwhal. Type, colors and layout live in site.css. */
   #experience { position: relative; overflow: hidden; }
   #experience .wrap { position: relative; z-index: 1; }
   .rails, .fuji, .shinkansen { position: absolute; color: var(--muted); opacity: .55; pointer-events: none; display: none; }
@@ -77,7 +59,7 @@
   .rails { z-index: 2; left: 0; bottom: 16px; width: 100%; height: 24px; }
   .rails.wire { bottom: 94px; height: 4px; }
   @media (prefers-reduced-motion: reduce) { .shinkansen, .shinkansen.run, .shinkansen.run-rev { animation: none; transform: translateX(24px); } }
-  @media (min-width: 1360px) { #experience { padding-bottom: 180px; } .rails, .fuji, .shinkansen { display: block; } }
+  @media (min-width: 1360px) { #experience { padding-bottom: 236px; } .rails, .fuji, .shinkansen { display: block; } }
   .flock { position: absolute; inset: 0 0 auto 0; height: 70px; z-index: 0; pointer-events: none; color: var(--muted); }
   .flock svg { position: absolute; left: 0; overflow: visible; opacity: .7; transform: translateX(-120px); animation: fly linear infinite; }
   .clouds { position: absolute; inset: 0; z-index: 0; pointer-events: none; color: var(--muted); overflow: hidden; }
@@ -268,44 +250,6 @@
   .flock path { stroke-width: 2.4px; vector-effect: non-scaling-stroke; }
   @media (min-width: 1360px) { .flock.sky { display: block; } }
   @media (prefers-reduced-motion: reduce) { .flock { display: none !important; } }
-  .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
-  .hero h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; margin: 0 0 12px; letter-spacing: -0.02em; }
-  .hero .role { font-size: 20px; color: var(--muted); margin: 0 0 20px; }
-  .hero p.lead { max-width: 620px; margin: 0 0 28px; }
-  .hero img { width: 240px; height: 240px; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow); border: 4px solid var(--surface); }
-  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-  @media (max-width: 520px) { .hero .btns { display: grid; grid-template-columns: 1fr 1fr; } .hero .btns .btn { justify-content: center; } } /* phones: the four hero buttons as an even 2x2 grid */
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; text-decoration: none; border: 1px solid var(--line); background: var(--surface); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn:hover { filter: brightness(0.96); }
-  section { padding: 48px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 24px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
-  .card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); background: var(--chip); }
-  .card .body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  .card h3 { margin: 0; font-size: 17px; }
-  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
-  .card .links { margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 600; }
-  .card .links a { color: var(--accent); text-decoration: none; }
-.card .links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-  .card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr 1fr; }
-  .card.featured img { height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag { font-size: 12px; padding: 3px 8px; border-radius: 999px; background: var(--chip); color: var(--muted); font-weight: 500; }
-  .badge { align-self: flex-start; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
-  .timeline { display: grid; gap: 18px; }
-  .item { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
-  .item h3 { margin: 0; font-size: 17px; }
-  .item .org { color: var(--muted); font-size: 14.5px; }
-  .item .date { color: var(--muted); font-size: 14px; white-space: nowrap; }
-  .item ul { grid-column: 1 / -1; margin: 8px 0 0; padding-left: 18px; }
-  .item li { margin: 4px 0; }
-  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
-  .skills > div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
-  .skills h3 { margin: 0 0 10px; font-size: 15px; }
-  footer { padding: 40px 0 60px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-  footer .btns { margin-bottom: 16px; }
 .season-pick { display: flex; width: fit-content; align-items: center; gap: 2px; margin: 4px 0 18px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; max-width: 100%; }
 @media (max-width: 720px) { .season-pick span { display: none; } .season-pick button { padding: 7px 10px; } }
 .season-pick span { padding: 0 10px 0 12px; color: var(--muted); white-space: nowrap; }
@@ -313,17 +257,6 @@
 .season-pick button:hover { color: var(--text); }
 .season-pick button.on { background: var(--accent); color: #fff; }
 .season-pick[hidden] { display: none; }
-  @media (max-width: 720px) {
-    nav .wrap { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; row-gap: 6px; }
-  nav ul { width: 100%; gap: 16px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-right: 24px; mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
-  nav ul::-webkit-scrollbar { display: none; }
-  nav ul a { white-space: nowrap; font-size: 13px; }
-    .hero-grid { grid-template-columns: 1fr; }
-    .hero img { width: 150px; height: 150px; order: -1; }
-    .card.featured { grid-template-columns: 1fr; }
-    .card.featured img { height: auto; border-right: 0; border-bottom: 1px solid var(--line); aspect-ratio: 16/10; } /* height: auto, or Safari on iPhone stretches the image down behind the text */
-    .item { grid-template-columns: 1fr; }
-  }
   #education { position: relative; overflow: hidden; padding-bottom: 100px; }
   #education .wrap { position: relative; z-index: 1; }
   .waves { position: absolute; left: 0; bottom: 16px; width: 100%; height: 44px; color: var(--muted); pointer-events: none; z-index: 0; }
@@ -356,54 +289,11 @@
     .boat { right: 8px; width: 90px; }
     .gulls { right: auto; left: 46%; bottom: 66px; width: 80px; }
   }
-.card.clickable { position: relative; transition: border-color .15s ease, transform .15s ease; }
-.card.clickable:hover { border-color: var(--accent); transform: translateY(-2px); }
-.card.clickable:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-.card.clickable h3 a { text-decoration: none; }
-.card.clickable h3 a:focus { outline: none; }
-.card.clickable .stretch::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.card.clickable .links a { position: relative; z-index: 2; }
-@media (prefers-reduced-motion: reduce) { .card.clickable, .card.clickable:hover { transition: none; transform: none; } }
-
-  /* ===== Theme: Pine & Snow (evergreen night, sage-jade accent, pale moon) ===== */
-  :root { --bg: #f4f7f5; --surface: #ffffff; --text: #132019; --muted: #55665c; --line: #dbe4de;
-  --accent: #2f7a55; --accent-soft: #e1f0e7; --chip: #ecf2ee; --on-accent: #ffffff; --sun: #9aa79f;
-  --display-font: 'Lora', Georgia, 'Times New Roman', serif; --body-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
-  @media (prefers-color-scheme: dark) and (max-width: 0px) { :root { --bg: #0c1411; --surface: #121d18; --text: #e5ede8; --muted: #94a79b; --line: #1f2e27;
-  --accent: #86c9a0; --accent-soft: #16291f; --chip: #18261f; --on-accent: #0c1411; --sun: #e6e3d3; } }
-
-  /* ---- theme: typography + components ---- */
-  body { font-family: var(--body-font); }
-  .hero h1, nav .brand, h2, .card h3, .item h3, .skills h3 { font-family: var(--display-font); }
-  .hero h1 { font-weight: 600; letter-spacing: -0.01em; }
-  nav .brand { font-weight: 600; letter-spacing: .01em; }
-  h2 { font-size: 28px; text-transform: none; letter-spacing: -0.005em; color: var(--text); font-weight: 600; display: flex; align-items: baseline; gap: 14px; }
-  .btn { border-radius: 8px; background: transparent; }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  .btn:hover { filter: none; border-color: var(--accent); }
-  .btn.primary:hover { filter: brightness(1.08); }
-  .card .links a { color: var(--accent); }
-  .badge { background: var(--accent-soft); color: var(--accent); }
   .season-pick button.on { background: var(--accent); color: var(--on-accent); }
   .sunfix, .clouds .sun { color: var(--sun); fill: var(--sun); }
-  /* five skill groups: on 4-column and 2-column screens the fifth spans the full row instead of sitting alone */
-  @media (min-width: 1008px), (max-width: 761px) { .skills > div:nth-child(5):last-child { grid-column: 1 / -1; } }
-  /* ---- Projects: the six strongest get full cards; the smaller ones share one "More on GitHub" card ---- */
-  .card.more-card .body { gap: 12px; }
-  .card.more-card p { font-size: 14px; }
-  .mini { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .mini li { font-size: 14px; line-height: 1.45; }
-  .mini a { color: var(--accent); font-weight: 600; text-decoration: none; }
-  .mini a:hover { text-decoration: underline; }
-  .mini b { font-weight: 600; }
-  .mini span { display: block; color: var(--muted); font-size: 13.5px; }
-  /* ---- Hero label (the darker green keeps the small uppercase text above 4.5:1 contrast) ---- */
-  .hero .eyebrow { display: inline-block; margin: 0 0 10px -8px; padding: 4px 8px; border-radius: 6px; background: color-mix(in srgb, var(--bg) 85%, transparent); font: 600 13px/1 var(--body-font); letter-spacing: .16em; text-transform: uppercase; color: #276747; }
-  /* card screenshots carry width/height for faster layout; keep the 16:10 crop */
-  .card img { height: auto; }
   /* ---- Illustrated covers for projects without a screenshot ---- */
-  .card .cover { aspect-ratio: 16/10; display: grid; place-items: center; background: var(--chip); border-bottom: 1px solid var(--line); color: color-mix(in srgb, var(--muted) 80%, var(--text)); }
-  .card .cover svg { width: 100%; height: 100%; }
+  .cover { aspect-ratio: 16/10; display: grid; place-items: center; background: var(--chip); color: color-mix(in srgb, var(--muted) 80%, var(--text)); }
+  .cover svg { width: 100%; height: 100%; }
   .cover .paper { fill: var(--surface); }
   .cover .hi { fill: var(--accent-soft); stroke: var(--accent); }
   .cover .ghost { fill: none; }
@@ -416,7 +306,6 @@
   .cover .lbl.big { font: 600 30px/1 var(--display-font); fill: var(--accent); }
   .cover .card-t { fill: currentColor; stroke: none; font: 600 18px/1 var(--display-font); }
   .cover .suit { fill: currentColor; stroke: none; font: 34px/1 var(--display-font); }
-  .card.featured .cover { height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
   /* ---- Easter egg: a narwhal peeks out of the sea, at most once a visit and only after a few minutes; never on phones (add ?narwhal to the URL to see it right away) ---- */
   .narwhal { position: absolute; bottom: 46px; left: 50%; width: clamp(64px, 6.5vw, 84px); aspect-ratio: 120 / 90; pointer-events: none; z-index: 0; visibility: hidden; color: color-mix(in srgb, var(--muted) 78%, var(--text)); --nw-body: color-mix(in srgb, var(--muted) 26%, var(--bg)); }
   .narwhal.go { visibility: visible; }
@@ -439,33 +328,21 @@
   /* ---- Horizon: buildings and clouds are solid, so the sun passes behind them. The mist layer covers the skyline and the
      setting sun together (under the bottom clouds); the seasonal weather falls in front of it but behind the header text. ---- */
   .season { z-index: 0; }
-  /* ---- Bigger on big screens: from 1700px wide the content column gets wider (1240px) and scales up a little.
-     Laptops are unchanged. --colw/--z also keep the side art in the margins. ---- */
-  .wrap { zoom: var(--z, 1); }
-  @media (min-width: 1500px) { :root { --z: 1.06; } }
-  @media (min-width: 1700px) { :root { --colw: 1240px; --z: 1.06; } .wrap { max-width: 1240px; } .hero p.lead { max-width: 700px; } }
-  @media (min-width: 2000px) { :root { --z: 1.1; } }
-  @media (min-width: 2250px) { :root { --z: 1.15; } }
-  /* ---- Menu: just Projects and an "About me" pill ---- */
-  nav ul { align-items: center; }
-  nav ul a.nav-about { color: var(--accent); font-weight: 600; padding: 6px 14px; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); border-radius: 999px; }
-  nav ul a.nav-about:hover, nav ul a.nav-about[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
-  @media (max-width: 720px) { nav .wrap { height: 56px; flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; } nav ul { width: auto; gap: 14px; overflow: visible; padding-right: 0; mask-image: none; -webkit-mask-image: none; } }
-  /* ---- Keyboard focus: one green ring everywhere, shown only when navigating by keyboard ---- */
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-  .btn:focus-visible, nav ul a.nav-about:focus-visible, .tag:focus-visible { outline-offset: 2px; }
-  .card.clickable h3 a:focus-visible { outline: none; }
-  .badge { color: #276747; }
-  /* ---- Skip link: invisible until a keyboard user tabs to it ---- */
-  .skip { position: absolute; left: 16px; top: -60px; z-index: 20; padding: 8px 12px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 14px; text-decoration: none; }
-  .skip:focus { top: 10px; }
+  /* ---- On the white page the header drawings get a darker pencil, and the sun is the one warm color on the site:
+     a red sun over the skyline, and again where it sets into the sea. ---- */
+  .skyline, .clouds { --muted: #25322b; }
+  .clouds .sun { left: 64%; right: auto; top: auto; bottom: 56px; mix-blend-mode: multiply; }
+  @media (max-width: 720px) { .clouds .sun { left: 58%; bottom: 30px; width: 96px; } .sunfix { width: 96px; height: 96px; } }
+  .sunfix, .clouds .sun { fill-opacity: 1; opacity: .9; stroke: none; }
+  .sun-rise { opacity: 1; color: color-mix(in srgb, var(--muted) 55%, var(--bg)); }
+  .sun-rise .fill { fill: var(--sun); fill-opacity: .9; }
+  #education { padding-bottom: 132px; }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main"><div class="wrap">
-  <a class="brand" href="#top">Logan Rosson</a>
-  <ul><li><a href="#projects">Projects</a></li><li><a class="nav-about" href="about.html">About me</a></li></ul>
+  <ul><li><a href="#projects">Projects</a></li><li><a href="about.html">About me</a></li></ul>
 </div></nav>
 <svg class="sunfix" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/></svg>
 
@@ -473,103 +350,98 @@
 <header class="hero" id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="sketch"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2"/></filter></defs></svg>
 <div class="skyline" aria-hidden="true"><svg class="bld g4" viewBox="0 0 34 110" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path d="M17 8V0"/><path class="fill" d="M2 110V8h30v102Z"/><path d="M8 16h18M8 28h18M8 40h18M8 52h18M8 64h18M8 76h18M8 88h18M8 100h18"/></svg><svg class="bld g11" viewBox="0 0 38 96" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M12 8V2h14v6Z"/><path class="fill" d="M2 96V8h34v88Z"/><path d="M8 16h22M8 28h22M8 40h22M8 52h22M8 64h22M8 76h22M8 88h22"/></svg><svg class="bld g2" viewBox="0 0 40 90" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M12 8V2h16v6Z"/><path class="fill" d="M2 90V8h36v82Z"/><path d="M8 16h24M8 28h24M8 40h24M8 52h24M8 64h24M8 76h24"/></svg><svg class="bld g6" viewBox="0 0 44 96" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M2 96V8h40v88Z"/><path d="M8 16h28M8 28h28M8 40h28M8 52h28M8 64h28M8 76h28M8 88h28"/></svg><svg class="bld e2" viewBox="0 0 48 72" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path d="M12 8V0"/><path class="fill" d="M2 72V8h44v64Z"/><path d="M8 16h32M8 28h32M8 40h32M8 52h32M8 64h32"/></svg><svg class="bld g5" viewBox="0 0 60 76" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M20 8V0h20v8Z"/><path class="fill" d="M2 76V8h56v68Z"/><path d="M8 16h44M8 30h44M8 44h44M8 58h44"/></svg><svg class="bld g1" viewBox="0 0 50 70" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path d="M14 8V0M38 8V2"/><path class="fill" d="M2 70V8h46v62Z"/><path d="M8 16h34M8 30h34M8 44h34M8 58h34"/></svg><svg class="bld e4" viewBox="0 0 40 66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M14 8V2h12v6Z"/><path class="fill" d="M2 66V8h36v58Z"/><path d="M8 16h24M8 28h24M8 40h24M8 52h24"/></svg><svg class="bld g10" viewBox="0 0 70 62" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path d="M35 8V0"/><path class="fill" d="M2 62V8h66v54Z"/><path d="M8 16h54M8 29h54M8 42h54M8 55h54"/></svg><svg class="bld g16" viewBox="0 0 70 66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M14 8V3h12v5ZM44 8V2h10v6Z"/><path class="fill" d="M2 66V8h66v58Z"/><path d="M8 16h54M8 29h54M8 42h54M8 55h54"/></svg><svg class="bld e5" viewBox="0 0 56 62" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M8 8V3h12v5Z"/><path class="fill" d="M2 62V8h52v54Z"/><path d="M8 16h40M8 30h40M8 44h40M8 58h40"/></svg><svg class="bld g13" viewBox="0 0 52 68" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path d="M14 8V1"/><path class="fill" d="M2 68V8h48v60Z"/><path d="M8 16h36M8 29h36M8 42h36M8 55h36"/></svg><svg class="bld g9" viewBox="0 0 46 66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M16 8V2h14v6Z"/><path class="fill" d="M2 66V8h42v58Z"/><path d="M8 16h30M8 29h30M8 42h30M8 55h30"/></svg><svg class="bld e1" viewBox="0 0 60 58" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M22 8V3h14v5Z"/><path class="fill" d="M2 58V8h56v50Z"/><path d="M8 16h44M8 30h44M8 44h44"/></svg><svg class="bld g3" viewBox="0 0 66 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M2 60V8h62v52Z"/><path d="M8 16h50M8 30h50M8 44h50"/></svg><svg class="bld g7" viewBox="0 0 72 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" stroke="none" d="M20 2H52V8H20Z"/><path d="M20 8V2M52 8V2M20 2h32"/><path class="fill" d="M2 56V8h68v48Z"/><path d="M8 16h56M8 30h56M8 44h56"/></svg><svg class="bld e6" viewBox="0 0 66 54" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path d="M50 8V1"/><path class="fill" d="M2 54V8h62v46Z"/><path d="M8 16h50M8 30h50M8 44h50"/></svg><svg class="bld e3" viewBox="0 0 80 50" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M2 50V8h76v42Z"/><path d="M8 16h64M8 30h64M8 44h64"/></svg><svg class="bld g8" viewBox="0 0 44 54" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M2 54V8h40v46Z"/><path d="M8 16h28M8 29h28M8 42h28"/></svg><svg class="bld skytree" viewBox="0 0 44 190" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" stroke="none" d="M18 34L8 190h28L26 34Z"/><path d="M22 0V34M18 34L8 190M26 34L36 190"/><path class="fill" d="M12 40h20v8H12zM8 98h28v10H8z"/><path d="M18 48l8 50M26 48l-8 50M12 108l12 82M32 108l-12 82M14 150h16"/></svg><svg class="bld tower" viewBox="0 0 60 140" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" stroke="none" d="M30 14L8 140H52Z"/><path d="M30 0V14M27 14h6M30 14L8 140M30 14L52 140"/><path class="fill" d="M19 62h22v10H19zM13 96h34v8H13z"/><path d="M24 40h12M24 40l10 22M36 40l-10 22M18 72l17 24M42 72l-17 24M10 104l22 36M50 104l-22 36"/></svg><svg class="bld parkhyatt" viewBox="0 0 110 150" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M6 150V58l16-14 16 14v92Z"/><path d="M22 44v106M12 58h20M14 80h16M14 100h16M14 120h16"/><path class="fill" d="M38 150V32l16-14 16 14v118Z"/><path d="M54 18v132M44 32h20M46 56h16M46 78h16M46 100h16M46 122h16"/><path class="fill" d="M70 150V12l16-12 16 12v138Z"/><path d="M86 0v150M76 12h20M78 36h16M78 58h16M78 80h16M78 102h16M78 124h16"/></svg><svg class="bld sompo" viewBox="0 0 44 130" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M14 0H30V60C30 90 40 112 44 130H0C4 112 14 90 14 60Z"/><path d="M22 6v118"/><path d="M17 14h10M17 26h10M17 38h10M17 50h10M16 66h12M14 82h16M11 98h22M7 114h30"/></svg><svg class="bld docomo" viewBox="0 0 44 160" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path d="M22 0v22"/><path class="fill" d="M16 22h12v22H16Z"/><path class="fill" d="M12 44l4-4h12l4 4v24H12Z"/><circle class="fill" cx="22" cy="52" r="5"/><path d="M22 52v-3M22 52h2"/><path class="fill" d="M8 68l4-4h20l4 4v30H8Z"/><path d="M13 76h18M13 84h18M13 92h18"/><path class="fill" d="M3 98l5-4h28l5 4v62H3Z"/><path d="M9 106h26M9 116h26M9 126h26M9 136h26M9 146h26M9 156h26"/></svg><svg class="bld twin" viewBox="0 0 90 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M8 120V14h12V6h12v8h8v106Z"/><path class="fill" d="M50 120V8h12V0h12v8h8v112Z"/><path class="fill" d="M40 120V52h10v68Z"/><path d="M14 30h20M14 50h20M14 70h20M14 90h20M56 24h20M56 44h20M56 64h20M56 84h20M56 104h20"/></svg><svg class="bld cocoon" viewBox="0 0 70 150" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M35 2C14 20 6 60 8 100c2 30 14 48 27 48s25-18 27-48c2-40-6-80-27-98Z"/><path d="M14 40l40 66M12 70l34 56M22 20l34 58M10 100l24 42M56 40L16 106M58 70L24 126M48 20L14 78M60 100L36 142M35 2v148"/></svg><svg class="bld mori" viewBox="0 0 70 120" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M10 120V36C10 26 8 18 4 10C20 4 50 4 66 10C62 18 60 26 60 36V120Z"/><path d="M8 20c20-6 34-6 54 0"/><path d="M24 24v96M35 22v98M46 24v96"/><path d="M14 48h42M14 66h42M14 84h42M14 102h42"/></svg><svg class="bld pagoda" viewBox="0 0 56 104" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" stroke="none" d="M28 13L42 21L45.5 40L49 59L52.5 78L56 97V100H43V104H13V100H0V97L3.5 78L7 59L10.5 40L14 21Z"/><path d="M28 0v12M24 5h8M25 9h6"/><path class="fill" d="M14 21L28 13L42 21v3H14Z"/><path d="M14 21l-2-3M42 21l2-3"/><path class="fill" d="M21 24h14v16H21Z"/><path d="M24 29h8"/><path class="fill" d="M10.5 40L28 32L45.5 40v3H10.5Z"/><path d="M10.5 40l-2-3M45.5 40l2-3"/><path class="fill" d="M19 43h18v16H19Z"/><path d="M22 48h12"/><path class="fill" d="M7 59L28 51L49 59v3H7Z"/><path d="M7 59l-2-3M49 59l2-3"/><path class="fill" d="M17 62h22v16H17Z"/><path d="M20 67h16"/><path class="fill" d="M3.5 78L28 70L52.5 78v3H3.5Z"/><path d="M3.5 78l-2-3M52.5 78l2-3"/><path class="fill" d="M15 81h26v16H15Z"/><path d="M18 86h20"/><path class="fill" d="M0 97L28 89L56 97v3H0Z"/><path d="M0 97l-2-3M56 97l2-3"/><path class="fill" d="M13 100h30v4H13Z"/></svg><svg class="bld fujitv" viewBox="0 0 72 84" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" stroke="none" d="M18 8H54V84H18Z"/><path class="fill" d="M2 84V8h16v76Z"/><path class="fill" d="M54 84V8h16v76Z"/><path class="fill" d="M18 18h36v6H18ZM18 42h36v6H18ZM18 64h36v6H18Z"/><path d="M26 24v18M46 24v18M26 48v16M46 48v16"/><circle class="fill" cx="36" cy="30" r="14"/><path d="M26 24c4-4 16-4 20 0M24 32h24"/><path d="M6 16h8M6 28h8M6 40h8M6 52h8M6 64h8M6 76h8M58 16h8M58 28h8M58 40h8M58 52h8M58 64h8M58 76h8"/></svg><svg class="bld yoyogi" viewBox="0 0 90 70" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path d="M30 6V0"/><path class="fill" d="M2 70C8 40 16 14 30 6C50 16 72 50 88 70Z"/><path d="M30 6C38 30 60 54 84 70"/><path d="M12 48C26 44 46 52 66 66"/></svg><svg class="bld asahi" viewBox="0 0 48 78" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M8 30C6 20 14 12 24 14C30 15 40 10 46 2C44 16 36 28 24 30Z"/><path class="fill" d="M2 78V40c0-6 4-10 10-10h24c6 0 10 4 10 10v38Z"/><path d="M6 46l26 26M6 58l16 16M14 40l28 28M28 40l14 14" opacity=".7"/></svg><svg class="bld station" viewBox="0 0 100 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" stroke="none" d="M44 30L50 22L56 30Z"/><path d="M20 6V0M80 6V0"/><path class="fill" d="M4 30v-8c0-10 8-16 16-16s16 6 16 16v8Z"/><path class="fill" d="M64 30v-8c0-10 8-16 16-16s16 6 16 16v8Z"/><path class="fill" d="M2 64V30h96v34Z"/><path d="M44 30l6-8 6 8"/><path d="M8 40h88M8 50h88M40 34v28M60 34v28M20 14v16M80 14v16"/></svg><svg class="bld bigsight" viewBox="0 0 84 72" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" stroke="none" d="M1 4H83V72H1Z"/><path class="fill" d="M2 10h38L28 40H14Z"/><path class="fill" d="M44 10h38L72 40H58Z"/><path d="M2 10V4h80v6M21 10v30M63 10v30M2 18h38M44 18h38"/><path d="M18 40v18M24 40v18M62 40v18M68 40v18"/><path class="fill" d="M2 72V58h80v14Z"/><path d="M8 65h68"/></svg><svg class="bld dome" viewBox="0 0 92 54" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M2 54V36C2 14 22 4 46 4s44 10 44 32v18Z"/><path d="M46 4v50M28 8l10 46M64 8l-10 46M12 18l20 36M80 18L60 54M2 40h88"/></svg></div><div class="haze" aria-hidden="true"></div><div class="clouds" aria-hidden="true"><svg class="sun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/></svg><svg class="c1" viewBox="0 0 200 76" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M10 56C4 42 14 32 26 36C30 18 54 14 64 28C72 8 104 6 114 24C128 10 154 16 156 34C172 28 190 40 182 56Z"/><path d="M150 64H198M162 71H190"/></svg><svg class="c2" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M8 46C2 34 12 26 22 30C28 14 50 12 58 26C66 12 92 14 96 30C108 28 116 38 110 46Z"/><path d="M86 54H118M96 60H114"/></svg><svg class="c3" viewBox="0 0 200 76" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M10 56C4 42 14 32 26 36C30 18 54 14 64 28C72 8 104 6 114 24C128 10 154 16 156 34C172 28 190 40 182 56Z"/><path d="M150 64H198M162 71H190"/></svg><svg class="c4" viewBox="0 0 256 90" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M12 60C6 48 16 40 28 44C32 30 52 26 62 36C68 20 96 18 106 32C114 18 142 18 150 32C160 22 184 26 188 40C204 34 218 44 216 58C228 56 236 62 232 70H12Z"/><path d="M40 62H120M196 78H250M206 85H238"/></svg><svg class="c5" viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M8 46C2 34 12 26 22 30C28 14 50 12 58 26C66 12 92 14 96 30C108 28 116 38 110 46Z"/><path d="M86 54H118M96 60H114"/></svg><svg class="c6" viewBox="0 0 256 90" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><path class="fill" d="M12 60C6 48 16 40 28 44C32 30 52 26 62 36C68 20 96 18 106 32C114 18 142 18 150 32C160 22 184 26 188 40C204 34 218 44 216 58C228 56 236 62 232 70H12Z"/><path d="M40 62H120M196 78H250M206 85H238"/></svg></div>
-    <div class="wrap hero-grid">
+<div class="wrap hero-grid">
+  <h1>Logan Rosson</h1>
   <div>
-    <p class="eyebrow">Professional Portfolio</p>
-    <h1>Logan Rosson</h1>
-    <p class="role">Information Systems (Honors) · University of Utah · Graduating May 2027</p>
-    <p class="lead">My work lies at the intersection of business and technology. I use Python, SQL, and Salesforce to turn messy financial data and manual processes into clear, practical tools. Off the clock I'm skiing at Alta, climbing at the Front, mountain biking, or out with my dog, Luna.</p>
-    <div class="btns">
-      <a class="btn primary" href="Logan_Rosson_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-      <a class="btn" href="https://github.com/loganrosson" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/logan-rosson" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="mailto:loganrosson@gmail.com">Email</a>
-    </div>
+    <p class="lead">I'm an Information Systems (Honors) senior at the University of Utah, graduating in May 2027. I handle IT for a dental practice, TA Principles of Finance for more than 550 students, and build tools in Python, SQL and Salesforce. A lot of them step through something complicated one piece at a time: a SQL query row by row, a Python program line by line.</p>
+    <p class="lead">Off the clock I'm skiing at Alta, climbing at the Front, mountain biking, or out with my dog, Luna.</p>
+    <p class="hero-links">
+      <a class="btn" href="Logan_Rosson_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a href="https://github.com/loganrosson" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/logan-rosson" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:loganrosson@gmail.com">Email</a>
+    </p>
   </div>
-  <img src="img/portrait.webp" width="480" height="480" fetchpriority="high" decoding="async" alt="Portrait of Logan Rosson">
+  <figure class="portrait"><img src="img/portrait.webp" width="480" height="480" fetchpriority="high" decoding="async" alt="Portrait of Logan Rosson"></figure>
 </div></header>
 
 <section id="projects"><div class="wrap">
   <h2>Projects</h2>
-  <div class="grid" id="project-grid">
-    <article class="card featured clickable">
-      <img src="img/pronto-dashboard.webp" width="1568" height="612" alt="Pronto Trust &amp; Safety dashboard in Salesforce: average minutes to accept a case, cases by channel and refunds protected" loading="lazy">
-      <div class="body">
-        <span class="badge">Salesforce IDEAthon · Oct 2026 · Team of 3</span>
+
+  <article class="proj proj-lead">
+    <div class="shot"><img src="img/pronto-dashboard.webp" width="1568" height="612" alt="Pronto Trust &amp; Safety dashboard in Salesforce: average minutes to accept a case, cases by channel and refunds protected" loading="lazy"></div>
+    <div class="proj-text">
+      <div>
         <h3><a class="stretch" href="pronto.html">Pronto: Account Takeover Response on Salesforce</a></h3>
+        <p class="meta">Salesforce IDEAthon, October 2026, team of three</p>
+      </div>
+      <div>
         <p>Pronto is a food-delivery app, and we focused on the security side: what happens when a customer's account is hacked. My team built an AI chatbot that helps them even though they're locked out, escalates to Trust &amp; Safety and freezes refunds, all in one week on Salesforce.</p>
-        <div class="tags"><span class="tag">Salesforce</span><span class="tag">Agentforce</span><span class="tag">Experience Cloud</span><span class="tag">Flows</span><span class="tag">Dashboards</span></div>
-        <div class="links"><a href="pronto.html">Read the case study →</a><a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Floganrosson%2Fpronto-salesforce-ideathon%2Fmain%2Fpresentation%2FPronto_IDEAthon_Deck.pptx" target="_blank" rel="noopener">View slides →</a><a href="https://github.com/loganrosson/pronto-salesforce-ideathon" target="_blank" rel="noopener">GitHub →</a></div>
+        <p class="stack">Salesforce, Agentforce, Experience Cloud, Flows, Dashboards</p>
+        <p class="links"><a href="pronto.html">Read the case study</a><a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Floganrosson%2Fpronto-salesforce-ideathon%2Fmain%2Fpresentation%2FPronto_IDEAthon_Deck.pptx" target="_blank" rel="noopener">View slides</a><a href="https://github.com/loganrosson/pronto-salesforce-ideathon" target="_blank" rel="noopener">GitHub</a></p>
       </div>
+    </div>
+  </article>
+
+  <div class="pair">
+    <article class="proj">
+      <div class="shot"><img src="img/chatbot-qa-test.webp" width="800" height="500" alt="Telegram chat: Logan posts an order error and the support chatbot explains that the signature expiry was set too close to the current time" loading="lazy"></div>
+      <h3><a class="stretch" href="chatbot-qa.html">QA Testing a Telegram Support Chatbot</a></h3>
+      <p class="meta">October 2026, team of two</p>
+      <p>I was the second tester for an AI support bot a friend built for a crypto derivatives exchange. With an AI browser agent in a live Telegram group, I ran a 32-check test plan covering simultaneous users, human handovers, error screenshots, leaked keys and prompt injection, then wrote up the results.</p>
+      <p class="stack">LLM chatbot QA, prompt-injection testing, browser automation, Telegram, test plans</p>
+      <p class="links"><a href="chatbot-qa.html">Read the case study</a></p>
     </article>
 
-    <article class="card clickable">
-      <img src="img/chatbot-qa-test.webp" width="800" height="500" alt="Telegram chat: Logan posts an order error and the support chatbot explains that the signature expiry was set too close to the current time" loading="lazy">
-      <div class="body">
-        <span class="badge">QA testing · Oct 2026 · Team of 2</span>
-        <h3><a class="stretch" href="chatbot-qa.html">QA Testing a Telegram Support Chatbot</a></h3>
-        <p>I was the second tester for an AI support bot a friend built for a crypto derivatives exchange. With an AI browser agent in a live Telegram group, I ran a 32-check test plan covering simultaneous users, human handovers, error screenshots, leaked keys and prompt injection, then wrote up the results.</p>
-        <div class="tags"><span class="tag">LLM chatbot QA</span><span class="tag">Prompt-injection testing</span><span class="tag">Browser automation</span><span class="tag">Telegram</span><span class="tag">Test plans</span></div>
-        <div class="links"><a href="chatbot-qa.html">Read the case study →</a></div>
-      </div>
+    <article class="proj">
+      <div class="shot"><div class="cover" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#sketch)"><rect class="paper" x="30" y="66" width="44" height="56" rx="4" transform="rotate(-8 52 94)"/><rect class="paper" x="34" y="62" width="44" height="56" rx="4"/><path d="M42 74h26M42 82h20M42 90h26M42 98h14M42 106h22" opacity=".55"/><path d="M86 92h18M98 86l7 6-7 6"/><path class="paper" d="M114 70h44l-16 22v20l-12 6V92Z"/><path d="M122 76h28" opacity=".5"/><path d="M168 92h18M180 86l7 6-7 6"/><rect class="hi" x="196" y="66" width="38" height="16" rx="8"/><rect class="paper" x="196" y="88" width="38" height="16" rx="8"/><rect class="paper" x="196" y="110" width="38" height="16" rx="8"/><path d="M242 96h10M248 90l7 6-7 6"/><rect class="paper" x="262" y="62" width="40" height="62" rx="4"/><path d="M270 114v-12M279 114v-22M288 114v-16M296 114v-30"/><path class="hiline" d="M270 100l9-12 9 6 8-16"/></g><text class="lbl tag" x="215" y="77.5" text-anchor="middle">LLM</text><text class="lbl" x="54" y="148" text-anchor="middle">Messy data</text><text class="lbl" x="136" y="148" text-anchor="middle">Clean</text><text class="lbl" x="215" y="148" text-anchor="middle">Score</text><text class="lbl" x="282" y="148" text-anchor="middle">Compare</text><text class="lbl small" x="160" y="168" text-anchor="middle">Python  →  LangChain + LLMs  →  R (tidyverse)</text></svg></div></div>
+      <h3><a class="stretch" href="thesis.html">Automated Financial Data Pipeline</a></h3>
+      <p class="meta">Honors thesis, in progress, expected April 2027</p>
+      <p>Is a bigger LLM worth it for cleaning messy financial data? I built a Python pipeline that generates messy transaction data with known answers, cleans it with a rule-based baseline and with LLMs of different sizes, and then scores every run on accuracy and cost in R.</p>
+      <p class="stack">Python, R, LangChain, LLM APIs, ETL</p>
+      <p class="links"><a href="thesis.html">Read the case study</a></p>
+    </article>
+  </div>
+
+  <div class="trio">
+    <article class="proj">
+      <div class="shot"><img src="img/sql-lab.webp" width="960" height="600" alt="SQL Lab testing a WHERE condition one row at a time" loading="lazy"></div>
+      <h3><a class="stretch" href="https://github.com/loganrosson/is4420-sql-midterm-study-tool" target="_blank" rel="noopener">SQL Study Tool &amp; SQL Lab</a></h3>
+      <p>I built this to study for my database midterm: about 240 practice questions, each verified by running the real query. Its SQL Lab steps through any SELECT one row at a time, and when you miss a question it shows the exact query your answer came from.</p>
+      <p class="stack">Python, SQL, SQLite, Tkinter</p>
+      <p class="links"><a href="https://github.com/loganrosson/is4420-sql-midterm-study-tool" target="_blank" rel="noopener">View on GitHub</a></p>
     </article>
 
-    <article class="card clickable">
-      <div class="cover" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#sketch)"><rect class="paper" x="30" y="66" width="44" height="56" rx="4" transform="rotate(-8 52 94)"/><rect class="paper" x="34" y="62" width="44" height="56" rx="4"/><path d="M42 74h26M42 82h20M42 90h26M42 98h14M42 106h22" opacity=".55"/><path d="M86 92h18M98 86l7 6-7 6"/><path class="paper" d="M114 70h44l-16 22v20l-12 6V92Z"/><path d="M122 76h28" opacity=".5"/><path d="M168 92h18M180 86l7 6-7 6"/><rect class="hi" x="196" y="66" width="38" height="16" rx="8"/><rect class="paper" x="196" y="88" width="38" height="16" rx="8"/><rect class="paper" x="196" y="110" width="38" height="16" rx="8"/><path d="M242 96h10M248 90l7 6-7 6"/><rect class="paper" x="262" y="62" width="40" height="62" rx="4"/><path d="M270 114v-12M279 114v-22M288 114v-16M296 114v-30"/><path class="hiline" d="M270 100l9-12 9 6 8-16"/></g><text class="lbl tag" x="215" y="77.5" text-anchor="middle">LLM</text><text class="lbl" x="54" y="148" text-anchor="middle">Messy data</text><text class="lbl" x="136" y="148" text-anchor="middle">Clean</text><text class="lbl" x="215" y="148" text-anchor="middle">Score</text><text class="lbl" x="282" y="148" text-anchor="middle">Compare</text><text class="lbl small" x="160" y="168" text-anchor="middle">Python  →  LangChain + LLMs  →  R (tidyverse)</text></svg></div>
-      <div class="body">
-        <span class="badge">Honors thesis · In progress · Apr 2027</span>
-        <h3><a class="stretch" href="thesis.html">Automated Financial Data Pipeline</a></h3>
-        <p>Is a bigger LLM worth it for cleaning messy financial data? I built a Python pipeline that generates messy transaction data with known answers, cleans it with a rule-based baseline and with LLMs of different sizes, and then scores every run on accuracy and cost in R.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">LangChain</span><span class="tag">LLM APIs</span><span class="tag">ETL</span></div>
-        <div class="links"><a href="thesis.html">Read the case study →</a></div>
-      </div>
+    <article class="proj">
+      <div class="shot"><img src="img/python-devmode.webp" width="960" height="634" alt="Dev Mode stepping through Python code" loading="lazy"></div>
+      <h3><a class="stretch" href="https://github.com/loganrosson/is4085-python-midterm-study-tool" target="_blank" rel="noopener">Python Study Tool with Code Stepper</a></h3>
+      <p>Runs each question's code in a sandbox and explains every miss. My favorite feature is "Dev Mode," which traces the program line by line so you can visualize the call stack and variable history in real time.</p>
+      <p class="stack">Python, sys.settrace, Tkinter</p>
+      <p class="links"><a href="https://github.com/loganrosson/is4085-python-midterm-study-tool" target="_blank" rel="noopener">View on GitHub</a></p>
     </article>
 
-    <article class="card clickable">
-      <img src="img/sql-lab.webp" width="960" height="600" alt="SQL Lab testing a WHERE condition one row at a time" loading="lazy">
-      <div class="body">
-        <h3><a class="stretch" href="https://github.com/loganrosson/is4420-sql-midterm-study-tool" target="_blank" rel="noopener">SQL Study Tool &amp; SQL Lab</a></h3>
-        <p>I built this to study for my database midterm: about 240 practice questions, each verified by running the real query. Its SQL Lab steps through any SELECT one row at a time, and when you miss a question it shows the exact query your answer came from.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">Tkinter</span></div>
-        <div class="links"><a href="https://github.com/loganrosson/is4420-sql-midterm-study-tool" target="_blank" rel="noopener">View on GitHub →</a></div>
-      </div>
+    <article class="proj">
+      <div class="shot"><div class="cover" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#sketch)"><path class="paper" d="M60 56c28-8 58-6 92 6v100c-34-12-64-14-92-6Z"/><path class="paper" d="M244 56c-28-8-58-6-92 6v100c34-12 64-14 92-6Z"/><path d="M72 75c22-4 44-3 68 3" opacity=".5"/><path d="M164 79c22-6 44-6 68-3" opacity=".5"/><path d="M72 87c22-4 44-3 68 3" opacity=".5"/><path d="M164 91c22-6 44-6 68-3" opacity=".5"/><path d="M72 99c22-4 44-3 68 3" opacity=".5"/><path class="hiline thick" d="M164 102c22-6 44-6 68-3"/><path d="M164 103c22-6 44-6 68-3" opacity=".5"/><path d="M72 111c22-4 44-3 68 3" opacity=".5"/><path d="M164 115c22-6 44-6 68-3" opacity=".5"/><path d="M72 123c22-4 44-3 68 3" opacity=".5"/><path d="M164 127c22-6 44-6 68-3" opacity=".5"/><path d="M72 135c22-4 44-3 68 3" opacity=".5"/><path d="M164 139c22-6 44-6 68-3" opacity=".5"/><path class="hiline" d="M262 92c6 6 6 16 0 22M272 84c11 11 11 27 0 38M282 76c16 16 16 38 0 54"/><circle class="paper" cx="40" cy="104" r="14"/><path class="hiline" d="M36 97v14l11-7Z"/></g></svg></div></div>
+      <h3><a class="stretch" href="https://github.com/loganrosson/desktop-book-reader" target="_blank" rel="noopener">Desktop Book Reader</a></h3>
+      <p>I wanted a better way to listen to documents offline, so I built an app that reads PDFs and Word docs aloud with a local neural voice model, highlighting each sentence as it goes. It can also export whole page ranges as audiobooks, generated in parallel across CPU threads.</p>
+      <p class="stack">Python, ONNX, Kokoro TTS, threading</p>
+      <p class="links"><a href="https://github.com/loganrosson/desktop-book-reader" target="_blank" rel="noopener">View on GitHub</a></p>
     </article>
+  </div>
 
-    <article class="card clickable">
-      <img src="img/python-devmode.webp" width="960" height="634" alt="Dev Mode stepping through Python code" loading="lazy">
-      <div class="body">
-        <h3><a class="stretch" href="https://github.com/loganrosson/is4085-python-midterm-study-tool" target="_blank" rel="noopener">Python Study Tool with Code Stepper</a></h3>
-        <p>Runs each question's code in a sandbox and explains every miss. My favorite feature is "Dev Mode," which traces the program line by line so you can visualize the call stack and variable history in real time.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">sys.settrace</span><span class="tag">Tkinter</span></div>
-        <div class="links"><a href="https://github.com/loganrosson/is4085-python-midterm-study-tool" target="_blank" rel="noopener">View on GitHub →</a></div>
-      </div>
-    </article>
-
-    <article class="card clickable">
-      <div class="cover" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#sketch)"><path class="paper" d="M60 56c28-8 58-6 92 6v100c-34-12-64-14-92-6Z"/><path class="paper" d="M244 56c-28-8-58-6-92 6v100c34-12 64-14 92-6Z"/><path d="M72 75c22-4 44-3 68 3" opacity=".5"/><path d="M164 79c22-6 44-6 68-3" opacity=".5"/><path d="M72 87c22-4 44-3 68 3" opacity=".5"/><path d="M164 91c22-6 44-6 68-3" opacity=".5"/><path d="M72 99c22-4 44-3 68 3" opacity=".5"/><path class="hiline thick" d="M164 102c22-6 44-6 68-3"/><path d="M164 103c22-6 44-6 68-3" opacity=".5"/><path d="M72 111c22-4 44-3 68 3" opacity=".5"/><path d="M164 115c22-6 44-6 68-3" opacity=".5"/><path d="M72 123c22-4 44-3 68 3" opacity=".5"/><path d="M164 127c22-6 44-6 68-3" opacity=".5"/><path d="M72 135c22-4 44-3 68 3" opacity=".5"/><path d="M164 139c22-6 44-6 68-3" opacity=".5"/><path class="hiline" d="M262 92c6 6 6 16 0 22M272 84c11 11 11 27 0 38M282 76c16 16 16 38 0 54"/><circle class="paper" cx="40" cy="104" r="14"/><path class="hiline" d="M36 97v14l11-7Z"/></g></svg></div>
-      <div class="body">
-        <span class="badge">AI · Text-to-speech</span>
-        <h3><a class="stretch" href="https://github.com/loganrosson/desktop-book-reader" target="_blank" rel="noopener">Desktop Book Reader</a></h3>
-        <p>I wanted a better way to listen to documents offline, so I built an app that reads PDFs and Word docs aloud with a local neural voice model, highlighting each sentence as it goes. It can also export whole page ranges as audiobooks, generated in parallel across CPU threads.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">ONNX</span><span class="tag">Kokoro TTS</span><span class="tag">Threading</span></div>
-        <div class="links"><a href="https://github.com/loganrosson/desktop-book-reader" target="_blank" rel="noopener">View on GitHub →</a></div>
-      </div>
-    </article>
-
-    <article class="card more-card">
-      <div class="body">
-        <h3>More projects</h3>
-        <p>Smaller builds, mostly tools I made to study for exams.</p>
-        <ul class="mini">
-          <li><a href="https://github.com/loganrosson/is4487-analytics-midterm-trainer" target="_blank" rel="noopener">Business Analytics Trainer</a><span>Business cases plus a Code Lab that runs pandas one statement at a time.</span></li>
-          <li><a href="https://github.com/loganrosson/is4440-networking-midterm-trainer" target="_blank" rel="noopener">Networking &amp; Subnetting Trainer</a><span>350+ Network+ style questions, a timed exam and step-by-step subnetting labs.</span></li>
-          <li><b>Student-Athlete Recruiting CRM</b><span>Salesforce CRM with dashboards and pipelines, built for the Eccles Ideathon (Sep 2025, 6th overall).</span></li>
-          <li><a href="https://github.com/loganrosson/music-cover-maker" target="_blank" rel="noopener">Music Cover Maker</a><span>Embeds cover art into MP3s as ID3v2.3 frames so it shows everywhere.</span></li>
-          <li><a href="https://github.com/loganrosson/blackjack" target="_blank" rel="noopener">Blackjack</a><span>Terminal game with dealer logic, soft and hard aces, splits and win tracking.</span></li>
-        </ul>
-        <div class="links"><a href="https://github.com/loganrosson" target="_blank" rel="noopener">All repositories →</a></div>
-      </div>
-    </article>
+  <div class="more">
+    <div>
+      <h3>More projects</h3>
+      <p>Smaller builds, mostly tools I made to study for exams.</p>
+      <p><a href="https://github.com/loganrosson" target="_blank" rel="noopener">All repositories</a></p>
+    </div>
+    <ul class="mini">
+      <li><a href="https://github.com/loganrosson/is4487-analytics-midterm-trainer" target="_blank" rel="noopener">Business Analytics Trainer</a><span>Business cases plus a Code Lab that runs pandas one statement at a time.</span></li>
+      <li><a href="https://github.com/loganrosson/is4440-networking-midterm-trainer" target="_blank" rel="noopener">Networking &amp; Subnetting Trainer</a><span>350+ Network+ style questions, a timed exam and step-by-step subnetting labs.</span></li>
+      <li><b>Student-Athlete Recruiting CRM</b><span>Salesforce CRM with dashboards and pipelines, built for the Eccles Ideathon (Sep 2025, 6th overall).</span></li>
+      <li><a href="https://github.com/loganrosson/music-cover-maker" target="_blank" rel="noopener">Music Cover Maker</a><span>Embeds cover art into MP3s as ID3v2.3 frames so it shows everywhere.</span></li>
+      <li><a href="https://github.com/loganrosson/blackjack" target="_blank" rel="noopener">Blackjack</a><span>Terminal game with dealer logic, soft and hard aces, splits and win tracking.</span></li>
+    </ul>
   </div>
 </div></section>
 
@@ -602,54 +474,75 @@
   </svg>
 <div class="wrap">
   <h2>Experience</h2>
-  <div class="timeline">
-    <div class="item">
-      <div><h3>IT Support Specialist</h3><div class="org">BKP Dental · West Valley City, UT</div></div>
-      <div class="date">May 2025 – Present</div>
-      <ul>
-        <li>Manage on-site IT for a 20+ person dental practice, resolving 10+ support tickets weekly and translating hardware, software, and network issues into clear steps for non-technical staff.</li>
-        <li>Optimized EagleSoft server communication across 40+ endpoints, cutting latency for charts and imaging.</li>
-        <li>Evaluate and integrate new hardware, including workstations, intraoral cameras, and digital scanners, verifying compatibility with existing infrastructure and maintaining 99.9% system uptime.</li>
-      </ul>
+  <div class="ledger">
+    <div class="entry">
+      <p class="when">May 2025 – Present</p>
+      <div class="what">
+        <h3>IT Support Specialist</h3>
+        <p class="org">BKP Dental, West Valley City, UT</p>
+        <ul>
+          <li>Manage on-site IT for a 20+ person dental practice, resolving 10+ support tickets weekly and translating hardware, software, and network issues into clear steps for non-technical staff.</li>
+          <li>Optimized EagleSoft server communication across 40+ endpoints, cutting latency for charts and imaging.</li>
+          <li>Evaluate and integrate new hardware, including workstations, intraoral cameras, and digital scanners, verifying compatibility with existing infrastructure and maintaining 99.9% system uptime.</li>
+        </ul>
+      </div>
     </div>
-    <div class="item">
-      <div><h3>Peer Advisor</h3><div class="org">David Eccles School of Business, University of Utah · Salt Lake City, UT</div></div>
-      <div class="date">Sep 2026 – Present</div>
-      <ul>
-        <li>Guide undergraduates on degree sequencing, course selection, and on-time graduation requirements.</li>
-        <li>Evaluate academic records and process transfer credits in line with university policy.</li>
-      </ul>
+    <div class="entry">
+      <p class="when">Sep 2026 – Present</p>
+      <div class="what">
+        <h3>Peer Advisor</h3>
+        <p class="org">David Eccles School of Business, University of Utah, Salt Lake City, UT</p>
+        <ul>
+          <li>Guide undergraduates on degree sequencing, course selection, and on-time graduation requirements.</li>
+          <li>Evaluate academic records and process transfer credits in line with university policy.</li>
+        </ul>
+      </div>
     </div>
-    <div class="item">
-      <div><h3>Teaching Assistant, Principles of Finance (FINAN 3020)</h3><div class="org">University of Utah · Salt Lake City, UT</div></div>
-      <div class="date">Aug 2026 – Present</div>
-      <ul><li>Coach 550+ students across three sections on time value of money, bond valuation, and capital budgeting, breaking each into practical steps.</li></ul>
+    <div class="entry">
+      <p class="when">Aug 2026 – Present</p>
+      <div class="what">
+        <h3>Teaching Assistant, Principles of Finance (FINAN 3020)</h3>
+        <p class="org">University of Utah, Salt Lake City, UT</p>
+        <p>Coach 550+ students across three sections on time value of money, bond valuation, and capital budgeting, breaking each into practical steps.</p>
+      </div>
     </div>
   </div>
 </div></section>
 
 <section id="community"><div class="wrap">
   <h2>Community</h2>
-  <div class="timeline">
-    <div class="item">
-      <div><h3>Officer, Finance &amp; Internal Management</h3><div class="org">Sales Club, University of Utah</div></div>
-      <div class="date">Oct 2026 – Present</div>
-      <ul><li>Manage the club budget and pre-event sign-offs, and track the event calendar and campus TV promotion.</li></ul>
+  <div class="ledger">
+    <div class="entry">
+      <p class="when">Oct 2026 – Present</p>
+      <div class="what">
+        <h3>Officer, Finance &amp; Internal Management</h3>
+        <p class="org">Sales Club, University of Utah</p>
+        <p>Manage the club budget and pre-event sign-offs, and track the event calendar and campus TV promotion.</p>
+      </div>
     </div>
-    <div class="item">
-      <div><h3>Officer, Graduate Student Liaison</h3><div class="org">TEK Club, University of Utah</div></div>
-      <div class="date">Aug 2026 – Present</div>
-      <ul><li>Connect undergraduates with advanced degree programs and alumni through targeted outreach.</li></ul>
+    <div class="entry">
+      <p class="when">Aug 2026 – Present</p>
+      <div class="what">
+        <h3>Officer, Graduate Student Liaison</h3>
+        <p class="org">TEK Club, University of Utah</p>
+        <p>Connect undergraduates with advanced degree programs and alumni through targeted outreach.</p>
+      </div>
     </div>
-    <div class="item">
-      <div><h3>Volunteer Coordinator</h3><div class="org">Joe's Valley Fest · Castle Dale, UT</div></div>
-      <div class="date">2025 – Present</div>
-      <ul><li>Organize and coordinate volunteer logistics for the annual outdoor bouldering festival, connecting climbers with the local community.</li></ul>
+    <div class="entry">
+      <p class="when">2025 – Present</p>
+      <div class="what">
+        <h3>Volunteer Coordinator</h3>
+        <p class="org">Joe's Valley Fest, Castle Dale, UT</p>
+        <p>Organize and coordinate volunteer logistics for the annual outdoor bouldering festival, connecting climbers with the local community.</p>
+      </div>
     </div>
-    <div class="item">
-      <div><h3>Team Leader</h3><div class="org">Tree Utah · Salt Lake City, UT</div></div>
-      <div class="date">Dec 2022 – Present</div>
-      <ul><li>Lead groups of 50+ volunteers in tree-planting projects across the valley, and coordinated the Arbor Day 2024 community event with Mountain America and the Salt Lake City Mayor's Office.</li></ul>
+    <div class="entry">
+      <p class="when">Dec 2022 – Present</p>
+      <div class="what">
+        <h3>Team Leader</h3>
+        <p class="org">Tree Utah, Salt Lake City, UT</p>
+        <p>Lead groups of 50+ volunteers in tree-planting projects across the valley, and coordinated the Arbor Day 2024 community event with Mountain America and the Salt Lake City Mayor's Office.</p>
+      </div>
     </div>
   </div>
 </div></section>
@@ -662,35 +555,43 @@
   <svg class="gulls" viewBox="0 0 120 50" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketch)"><g transform="translate(10 24) scale(1.1)"><path d="M0 6q6-6 12 0q6-6 12 0"><animate attributeName="d" values="M0 6q6-6 12 0q6-6 12 0;M0 9q4-6 12-3q8-3 12 3;M0 6q6-6 12 0q6-6 12 0" dur="1.0s" begin="0s" repeatCount="indefinite"/></path></g><g transform="translate(58 6) scale(0.85)"><path d="M0 6q6-6 12 0q6-6 12 0"><animate attributeName="d" values="M0 6q6-6 12 0q6-6 12 0;M0 9q4-6 12-3q8-3 12 3;M0 6q6-6 12 0q6-6 12 0" dur="1.15s" begin="-0.4s" repeatCount="indefinite"/></path></g><g transform="translate(86 30) scale(0.7)"><path d="M0 6q6-6 12 0q6-6 12 0"><animate attributeName="d" values="M0 6q6-6 12 0q6-6 12 0;M0 9q4-6 12-3q8-3 12 3;M0 6q6-6 12 0q6-6 12 0" dur="0.9s" begin="-0.7s" repeatCount="indefinite"/></path></g></svg>
   <div class="wrap">
   <h2>Education</h2>
-  <div class="item">
-    <div><h3>B.S. (Honors), Information Systems</h3><div class="org">David Eccles School of Business, University of Utah · Dean's List</div></div>
-    <div class="date">May 2027</div>
-    <ul><li>Coursework: Database Fundamentals, Business Analytics, Programming with Python, Networking and Servers, Principles of Finance</li><li>Spring 2027: Systems Analysis &amp; Design, Artificial Intelligence in Business</li></ul>
+  <div class="ledger">
+    <div class="entry">
+      <p class="when">May 2027</p>
+      <div class="what">
+        <h3>B.S. (Honors), Information Systems</h3>
+        <p class="org">David Eccles School of Business, University of Utah. Dean's List.</p>
+        <ul>
+          <li>Coursework: Database Fundamentals, Business Analytics, Programming with Python, Networking and Servers, Principles of Finance</li>
+          <li>Spring 2027: Systems Analysis &amp; Design, Artificial Intelligence in Business</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </div></section>
 
 <section id="skills"><div class="wrap">
   <h2>Skills</h2>
-  <div class="skills">
-    <div><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">R (dplyr, lubridate)</span><span class="tag">HTML/CSS</span></div></div>
-    <div><h3>Data</h3><div class="tags"><span class="tag">Excel modeling</span><span class="tag">Pivot tables</span><span class="tag">VLOOKUP</span><span class="tag">ETL pipelines</span><span class="tag">LLM APIs</span><span class="tag">pandas</span><span class="tag">Tableau</span></div></div>
-    <div><h3>Salesforce</h3><div class="tags"><span class="tag">Administration</span><span class="tag">Flow Builder</span><span class="tag">Agentforce</span><span class="tag">Experience Cloud</span><span class="tag">Reports &amp; dashboards</span></div></div>
-    <div><h3>IT Support</h3><div class="tags"><span class="tag">Help desk</span><span class="tag">Windows 10/11</span><span class="tag">Microsoft 365</span><span class="tag">Network troubleshooting</span><span class="tag">Hardware deployment</span><span class="tag">EagleSoft server &amp; endpoints</span></div></div>
-    <div><h3>AI &amp; Automation</h3><div class="tags"><span class="tag">LLM chatbot QA testing</span><span class="tag">Prompt-injection &amp; security testing</span><span class="tag">Browser automation</span><span class="tag">Telegram bots</span><span class="tag">Test plans &amp; bug reports</span></div></div>
-  </div>
+  <dl class="skills">
+    <div><dt>Programming</dt><dd>Python, SQL, R (dplyr, lubridate), HTML/CSS</dd></div>
+    <div><dt>Data</dt><dd>Excel modeling, pivot tables, VLOOKUP, ETL pipelines, LLM APIs, pandas, Tableau</dd></div>
+    <div><dt>Salesforce</dt><dd>Administration, Flow Builder, Agentforce, Experience Cloud, reports &amp; dashboards</dd></div>
+    <div><dt>IT support</dt><dd>Help desk, Windows 10/11, Microsoft 365, network troubleshooting, hardware deployment, EagleSoft server &amp; endpoints</dd></div>
+    <div><dt>AI &amp; automation</dt><dd>LLM chatbot QA testing, prompt-injection &amp; security testing, browser automation, Telegram bots, test plans &amp; bug reports</dd></div>
+  </dl>
 </div></section>
 </main>
 
 <footer id="contact"><div class="wrap">
-  <div class="btns">
-    <a class="btn primary" href="mailto:loganrosson@gmail.com">loganrosson@gmail.com</a>
-    <a class="btn" href="Logan_Rosson_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-    <a class="btn" href="https://www.linkedin.com/in/logan-rosson" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="https://github.com/loganrosson" target="_blank" rel="noopener">GitHub</a>
-  </div>
+  <p class="hello"><a href="mailto:loganrosson@gmail.com">loganrosson@gmail.com</a></p>
+  <p class="foot-links">
+    <a href="Logan_Rosson_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    <a href="https://www.linkedin.com/in/logan-rosson" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/loganrosson" target="_blank" rel="noopener">GitHub</a>
+  </p>
   <!-- Season picker is switched off. To show it again, delete the word "hidden" on the next line. -->
   <div class="season-pick" hidden role="group" aria-label="Preview a season"><span>Season</span><button type="button" data-season="auto">Auto</button><button type="button" data-season="spring">Spring</button><button type="button" data-season="summer">Summer</button><button type="button" data-season="fall">Fall</button><button type="button" data-season="winter">Winter</button></div>
-  Salt Lake City, UT
+  <p>Salt Lake City, UT</p>
 </div></footer>
 <script>
 (function(){
@@ -706,7 +607,7 @@
 })();
 </script>
 <script>
-/* The sun stays in the sky while the page scrolls, so the Tokyo skyline rises in front of it and it sets behind the buildings and the header's bottom edge. No fading: it is simply hidden by the skyline and cut off by the horizon. */
+/* The sun starts just above the Tokyo skyline and sets behind the buildings and the header's bottom edge as the page scrolls. No fading: it is simply hidden by the skyline and cut off by the horizon. */
 (function(){
   var hero=document.querySelector('.clouds .sun'), fuji=document.querySelector('.fuji'), sun=document.querySelector('.sunfix'), heroEl=document.querySelector('header.hero');
   if(!hero||!fuji||!sun||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -724,8 +625,12 @@
     queued=false;
     var sy=window.scrollY, vh=window.innerHeight;
     var h=hero.getBoundingClientRect(), x0=h.left+h.width/2, y0=h.top+h.height/2+sy;
+    R=h.width/2||75; /* the sun is smaller on phones */
     var hb=heroEl.getBoundingClientRect().bottom;
-    var cx=x0, cy=y0+sy*0.25; /* drifts down a little as the skyline rises past it */
+    /* The sun rides along with the skyline until the horizon is well inside the window, then sinks behind it over the next
+       stretch of scrolling. On a phone the skyline starts below the fold, so the sunset waits until you can see it. */
+    var hb0=hb+sy, start=Math.min(vh*0.85,hb0), p=Math.max(0,Math.min(1,(start-hb)/Math.min(vh*0.45,420)));
+    var cx=x0, cy=(y0-sy)+ease(p)*((hb0-y0)+R);
     var gone=horizon(cy,1,hb);
     sun.style.transform='translate('+(cx-R)+'px,'+(cy-R)+'px)';
     sun.style.visibility=gone?'hidden':'visible';
@@ -862,5 +767,6 @@
   window.__narwhal=function(){ done=false; pop(); };
 })();
 </script>
+
 </body>
 </html>

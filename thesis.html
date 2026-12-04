@@ -16,7 +16,7 @@
 <meta name="description" content="My honors thesis: a Python and R pipeline that generates messy financial transactions with known answers, cleans them with rules and with LLMs of different sizes, and scores every run on accuracy and cost.">
 <meta name="author" content="Logan Rosson">
 <link rel="canonical" href="https://loganrosson.github.io/thesis.html">
-<meta name="theme-color" content="#f4f7f5">
+<meta name="theme-color" content="#ffffff">
 <!-- Light version only, to match the home page. -->
 <meta name="color-scheme" content="only light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -32,135 +32,29 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-  --bg: #f4f7f5; --surface: #ffffff; --text: #132019; --muted: #55665c; --line: #dbe4de;
-  --accent: #2f7a55; --accent-soft: #e1f0e7; --chip: #ecf2ee; --on-accent: #ffffff;
-  --shadow: 0 1px 2px rgba(16,24,40,.06), 0 4px 16px rgba(16,24,40,.06);
-  --display-font: 'Lora', Georgia, 'Times New Roman', serif; --body-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--body-font); }
-  a { color: inherit; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  .read { max-width: 760px; }
-  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-  nav .brand { font-family: var(--display-font); font-weight: 600; letter-spacing: .01em; text-decoration: none; }
-  nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; align-items: center; }
-  nav ul a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; }
-  nav ul a:hover { color: var(--text); }
-  nav ul a.nav-about { color: var(--accent); font-weight: 600; padding: 6px 14px; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); border-radius: 999px; }
-  nav ul a.nav-about:hover, nav ul a.nav-about[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
-  .skip { position: absolute; left: 16px; top: -60px; z-index: 20; padding: 8px 12px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 14px; text-decoration: none; }
-  .skip:focus { top: 10px; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-  .btn:focus-visible, nav ul a.nav-about:focus-visible { outline-offset: 2px; }
-  .back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; margin-bottom: 22px; }
-  .back:hover { color: var(--accent); }
-  header.case { padding: 48px 0 8px; }
-  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: #276747; }
-  header.case h1 { font-family: var(--display-font); font-weight: 600; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -0.01em; margin: 14px 0 14px; }
-  .lead { font-size: 18px; color: var(--muted); margin: 0 0 26px; }
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0 0 22px; }
-  .fact { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
-  .fact .k { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; }
-  .fact .v { font-weight: 600; margin-top: 2px; line-height: 1.4; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag { font-size: 12px; padding: 3px 8px; border-radius: 999px; background: var(--chip); color: var(--muted); font-weight: 500; }
-  figure { margin: 30px 0; }
-  figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
-  section { padding: 40px 0 8px; }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 14px; }
-  h3 { font-family: var(--display-font); font-size: 21px; margin: 34px 0 8px; letter-spacing: -0.01em; }
-  section p { margin: 0 0 16px; }
-  ul.points { margin: 0 0 16px; padding-left: 20px; }
-  ul.points li { margin: 0 0 6px; }
-  ol.questions { margin: 0 0 16px; padding-left: 22px; }
-  ol.questions li { margin: 0 0 8px; }
-  ol.questions b { font-weight: 600; }
-  .pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 6px 0 22px; }
-  .pill { border-radius: 14px; padding: 14px 16px; border: 1px solid var(--line); background: var(--surface); }
-  .pill b { display: block; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; color: var(--accent); }
-  .pill span { color: var(--muted); font-size: 14px; }
-  .table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 14.5px; margin-bottom: 18px; }
-  .table th, .table td { text-align: left; padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; }
-  .table thead th { border-top: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); background: var(--chip); }
-  .table td:first-child { font-weight: 600; width: 30%; }
-  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; background: var(--chip); padding: 1px 5px; border-radius: 4px; }
-  .table code { font-size: 13px; }
-  .callout { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; padding: 14px 18px; margin: 18px 0; color: var(--muted); font-size: 15px; }
-  .status { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 6px 0 10px; }
-  .status > div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
-  .status h3 { margin: 0 0 8px; font-family: inherit; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
-  .status ul { margin: 0; padding-left: 18px; font-size: 15px; }
-  .status li { margin: 0 0 5px; }
-  .status .done li::marker { color: var(--accent); }
-  /* Hand-drawn pipeline diagram, in the same sketch style as the home page covers */
-  .diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px 10px; box-shadow: var(--shadow); color: color-mix(in srgb, var(--muted) 80%, var(--text)); }
-  .diagram svg { display: block; width: 100%; height: auto; }
-  .diagram .paper { fill: var(--chip); }
-  .diagram .hi { fill: var(--accent-soft); stroke: var(--accent); }
-  .diagram .hiline { stroke: var(--accent); }
-  .diagram .lbl { fill: var(--text); stroke: none; font: 600 11px/1 var(--body-font); }
-  .diagram .lbl.small { fill: var(--muted); font-weight: 500; font-size: 9.5px; }
-  .diagram .lbl.tag { fill: var(--accent); font-size: 9px; letter-spacing: .04em; }
-  .next { display: flex; flex-wrap: wrap; gap: 10px; margin: 34px 0 10px; }
-  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; border: 1px solid var(--line); background: var(--surface); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  .btn:hover { border-color: var(--accent); }
-  .btn.primary:hover { filter: brightness(1.08); }
-  footer { margin-top: 48px; padding: 40px 0 60px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-  footer .btns { margin-bottom: 16px; }
-  @media (max-width: 720px) {
-    header.case { padding-top: 32px; }
-    .lead { font-size: 17px; }
-    .facts { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .fact { padding: 12px 14px; }
-    .fact .v { font-size: 15px; }
-    .pills { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .pill { padding: 12px; }
-    .pill b { font-size: 26px; }
-    .table th, .table td { padding: 9px 10px; }
-    .table td:first-child { width: 36%; }
-    .status { grid-template-columns: 1fr; }
-    /* on a phone the diagram keeps a readable size and scrolls sideways instead of shrinking */
-    .diagram { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .diagram svg { min-width: 640px; }
-    nav ul { gap: 14px; }
-    nav ul a { white-space: nowrap; font-size: 13px; }
-  }
-  /* ---- Wider on big screens (matches the home page) ---- */
-  .wrap { zoom: var(--z, 1); }
-  @media (min-width: 1500px) { :root { --z: 1.06; } }
-  @media (min-width: 1700px) { .wrap, .wrap.read { max-width: 1240px; } .read p, .read h3, .read .callout, .read ol.questions { max-width: 820px; } }
-  @media (min-width: 2000px) { :root { --z: 1.1; } }
-  @media (min-width: 2250px) { :root { --z: 1.15; } }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;600&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main"><div class="wrap">
   <a class="brand" href="./">Logan Rosson</a>
-  <ul><li><a href="./#projects">Projects</a></li><li><a class="nav-about" href="about.html">About me</a></li></ul>
+  <ul><li><a href="./#projects">Projects</a></li><li><a href="about.html">About me</a></li></ul>
 </div></nav>
 
 <main id="main">
 <header class="case"><div class="wrap read">
-  <a class="back" href="./#projects">← Back to projects</a><br>
-  <span class="badge">Honors thesis · In progress · Expected Apr 2027</span>
+  <a class="back" href="./#projects">← Projects</a>
+  <p class="meta">Honors thesis, in progress, expected April 2027</p>
   <h1>Automated Financial Data Pipeline</h1>
   <p class="lead">Is a bigger LLM worth it for cleaning messy financial data? For my honors thesis I built a pipeline that makes messy transaction records with known correct answers, cleans them with plain rules and with language models of different sizes, and scores every run on accuracy and cost. The pipeline is built and tested; the paid model runs are next.</p>
-  <div class="facts">
-    <div class="fact"><div class="k">Status</div><div class="v">Pipeline built, 23 automated checks passing</div></div>
-    <div class="fact"><div class="k">Stack</div><div class="v">Python (pandas, LangChain, pydantic) and R (tidyverse)</div></div>
-    <div class="fact"><div class="k">Data</div><div class="v">500 synthetic transactions at three messiness levels</div></div>
-    <div class="fact"><div class="k">Cleaners</div><div class="v">A rules baseline, then a ladder of LLMs run two ways each</div></div>
-  </div>
-  <div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">LangChain</span><span class="tag">pandas</span><span class="tag">tidyverse</span><span class="tag">LLM evaluation</span><span class="tag">ETL</span></div>
+  <dl class="facts">
+    <div><dt>Status</dt><dd>Pipeline built, 23 automated checks passing</dd></div>
+    <div><dt>Stack</dt><dd>Python (pandas, LangChain, pydantic) and R (tidyverse)</dd></div>
+    <div><dt>Data</dt><dd>500 synthetic transactions at three messiness levels</dd></div>
+    <div><dt>Cleaners</dt><dd>A rules baseline, then a ladder of LLMs run two ways each</dd></div>
+  </dl>
+  <p class="stack">Python, R, LangChain, pandas, tidyverse, LLM evaluation, ETL</p>
 </div></header>
 
 <div class="wrap read">
@@ -235,12 +129,7 @@
 
   <section>
     <h2>How it works</h2>
-    <div class="pills">
-      <div class="pill"><b>500</b><span>transactions, each with a known correct answer</span></div>
-      <div class="pill"><b>9</b><span>kinds of error, in three families: formatting, context and traps</span></div>
-      <div class="pill"><b>11</b><span>models in the lineup, from a free local one to each provider's top tier</span></div>
-      <div class="pill"><b>23</b><span>automated checks that the pipeline does what it claims</span></div>
-    </div>
+    <p class="tally">500 transactions, each with a known correct answer. 9 kinds of error, in three families: formatting, context and traps. 11 models in the lineup, from a free local one to each provider's top tier. 23 automated checks that the pipeline does what it claims.</p>
 
     <h3>Data with the answers in hand</h3>
     <p>Real financial data comes without an answer key, so I generate my own. The generator builds 500 clean transactions across 30 real companies, 10 categories and 5 currencies, with log-uniform amounts so small charges are common and huge ones are rare, the way real ledgers look. Then it makes three messy copies of the same records, hitting each field with errors at a low, medium or high rate, and logs every single error it adds. That log is what makes honest scoring possible: for every run I know exactly which values were fixed, which were missed, which clean values got broken, and which blanks were filled in with a guess.</p>
@@ -282,7 +171,7 @@
 
     <h3>The analysis, in R</h3>
     <p>The scored runs go into an R script that produces the thesis results: accuracy against cost on a log scale, one line per model family and strategy, with the rules baseline as a dotted line; the accuracy points bought per extra dollar at each step up a ladder; a heatmap of which error types each cleaner fixes; and a total-cost model that adds the time a person would spend fixing the records the cleaner got wrong, with a sensitivity grid over how long a fix takes and what that person is paid. Because the same 500 transactions appear in every run, the logistic regressions cluster their standard errors by transaction, and adjacent model sizes are compared with McNemar tests so a one-point difference is not mistaken for a finding.</p>
-    <div class="callout">A limitation I am tracking: I wrote both the memo templates and the baseline's category keywords, so the rules cleaner is probably better on my synthetic data than it would be on real data. That makes the baseline optimistic, which makes the comparison harder for the models, not easier. The held-out set is there to measure how much that matters.</div>
+    <p class="note">A limitation I am tracking: I wrote both the memo templates and the baseline's category keywords, so the rules cleaner is probably better on my synthetic data than it would be on real data. That makes the baseline optimistic, which makes the comparison harder for the models, not easier. The held-out set is there to measure how much that matters.</p>
   </section>
 
   <section>
@@ -302,24 +191,25 @@
         <li>Write-up and defense, spring 2027</li>
       </ul></div>
     </div>
-    <div class="callout">Everything in this project is synthetic. The company names are real, but every transaction, amount, date and memo is made up, and no real financial data is involved.</div>
-    <div class="next">
-      <a class="btn primary" href="mailto:loganrosson@gmail.com?subject=Your%20honors%20thesis">Ask me about the thesis</a>
-      <a class="btn" href="./#projects">← All projects</a>
-    </div>
+    <p class="note">Everything in this project is synthetic. The company names are real, but every transaction, amount, date and memo is made up, and no real financial data is involved.</p>
+    <p class="next">
+      <a href="mailto:loganrosson@gmail.com?subject=Your%20honors%20thesis">Ask me about the thesis</a>
+      <a href="pronto.html">Next: Pronto, account takeover response on Salesforce</a>
+      <a href="./#projects">All projects</a>
+    </p>
   </section>
 
 </div>
 </main>
 
 <footer id="contact"><div class="wrap">
-  <div class="btns">
-    <a class="btn primary" href="mailto:loganrosson@gmail.com">loganrosson@gmail.com</a>
-    <a class="btn" href="Logan_Rosson_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-    <a class="btn" href="https://www.linkedin.com/in/logan-rosson" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="https://github.com/loganrosson" target="_blank" rel="noopener">GitHub</a>
-  </div>
-  Salt Lake City, UT
+  <p class="hello"><a href="mailto:loganrosson@gmail.com">loganrosson@gmail.com</a></p>
+  <p class="foot-links">
+    <a href="Logan_Rosson_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    <a href="https://www.linkedin.com/in/logan-rosson" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/loganrosson" target="_blank" rel="noopener">GitHub</a>
+  </p>
+  <p>Salt Lake City, UT</p>
 </div></footer>
 </body>
 </html>

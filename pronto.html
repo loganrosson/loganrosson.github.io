@@ -16,7 +16,7 @@
 <meta name="description" content="How our three-person team built an account-takeover response on Salesforce in one week for the 2026 Salesforce IDEAthon: a no-login report form, an Agentforce service agent, 10 flows and a Trust &amp; Safety dashboard.">
 <meta name="author" content="Logan Rosson">
 <link rel="canonical" href="https://loganrosson.github.io/pronto.html">
-<meta name="theme-color" content="#f4f7f5">
+<meta name="theme-color" content="#ffffff">
 <!-- Light version only, to match the home page. -->
 <meta name="color-scheme" content="only light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -32,118 +32,29 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-  --bg: #f4f7f5; --surface: #ffffff; --text: #132019; --muted: #55665c; --line: #dbe4de;
-  --accent: #2f7a55; --accent-soft: #e1f0e7; --chip: #ecf2ee; --on-accent: #ffffff;
-  --shadow: 0 1px 2px rgba(16,24,40,.06), 0 4px 16px rgba(16,24,40,.06);
-  --display-font: 'Lora', Georgia, 'Times New Roman', serif; --body-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--body-font); }
-  a { color: inherit; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  .read { max-width: 760px; }
-  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-  nav .brand { font-family: var(--display-font); font-weight: 600; letter-spacing: .01em; text-decoration: none; }
-  nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
-  nav ul a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; }
-  nav ul a:hover { color: var(--text); }
-  .back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; margin-bottom: 22px; }
-  .back:hover { color: var(--accent); }
-  header.case { padding: 48px 0 8px; }
-  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
-  header.case h1 { font-family: var(--display-font); font-weight: 600; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -0.01em; margin: 14px 0 14px; }
-  .lead { font-size: 18px; color: var(--muted); margin: 0 0 26px; }
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0 0 22px; }
-  .fact { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
-  .fact .k { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; }
-  .fact .v { font-weight: 600; margin-top: 2px; line-height: 1.4; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag { font-size: 12px; padding: 3px 8px; border-radius: 999px; background: var(--chip); color: var(--muted); font-weight: 500; }
-  figure { margin: 30px 0; }
-  figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--chip); }
-  figure.narrow img { max-width: 520px; margin: 0 auto; }
-  figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
-  section { padding: 40px 0 8px; }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 14px; }
-  h3 { font-family: var(--display-font); font-size: 21px; margin: 34px 0 8px; letter-spacing: -0.01em; }
-  section p { margin: 0 0 16px; }
-  ul.points { margin: 0 0 16px; padding-left: 20px; }
-  ul.points li { margin: 0 0 6px; }
-  .pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 6px 0 22px; }
-  .pill { border-radius: 14px; padding: 14px 16px; border: 1px solid var(--line); background: var(--surface); }
-  .pill b { display: block; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; color: var(--accent); }
-  .pill span { color: var(--muted); font-size: 14px; }
-  .table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 14.5px; margin-bottom: 18px; }
-  .table th, .table td { text-align: left; padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; }
-  .table thead th { border-top: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); background: var(--chip); }
-  .table td:first-child { font-weight: 600; width: 42%; }
-  .callout { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; padding: 14px 18px; margin: 18px 0; color: var(--muted); font-size: 15px; }
-  .next { display: flex; flex-wrap: wrap; gap: 10px; margin: 34px 0 10px; }
-  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; border: 1px solid var(--line); background: var(--surface); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  .btn:hover { border-color: var(--accent); }
-  .btn.primary:hover { filter: brightness(1.08); }
-  footer { margin-top: 48px; padding: 40px 0 60px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-  footer .btns { margin-bottom: 16px; }
-  @media (max-width: 720px) {
-    nav .wrap { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; row-gap: 6px; }
-    nav ul { width: 100%; gap: 16px; overflow-x: auto; scrollbar-width: none; padding-right: 24px; }
-    nav ul::-webkit-scrollbar { display: none; }
-    nav ul a { white-space: nowrap; font-size: 13px; }
-    header.case { padding-top: 32px; }
-    .lead { font-size: 17px; }
-    .facts { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .fact { padding: 12px 14px; }
-    .fact .v { font-size: 15px; }
-    .pills { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .pill { padding: 12px; }
-    .pill b { font-size: 26px; }
-    .table th, .table td { padding: 9px 10px; }
-    .table td:first-child { width: 45%; }
-  }
-  /* ---- Wider on big screens (matches the home page): from 1700px wide the page uses the home page's 1240px column and
-     scales up a little. Paragraphs keep a comfortable reading width; pictures, tables and fact boxes use the full width.
-     Laptops are unchanged. ---- */
-  .wrap { zoom: var(--z, 1); }
-  @media (min-width: 1500px) { :root { --z: 1.06; } }
-  @media (min-width: 1700px) { .wrap, .wrap.read { max-width: 1240px; } .read p, .read h3, .read .callout, .read figure.narrow { max-width: 820px; } }
-  @media (min-width: 2000px) { :root { --z: 1.1; } }
-  @media (min-width: 2250px) { :root { --z: 1.15; } }
-  /* ---- Menu: just Projects and an "About me" pill ---- */
-  nav ul { align-items: center; }
-  nav ul a.nav-about { color: var(--accent); font-weight: 600; padding: 6px 14px; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); border-radius: 999px; }
-  nav ul a.nav-about:hover, nav ul a.nav-about[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
-  @media (max-width: 720px) { nav .wrap { height: 56px; flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; } nav ul { width: auto; gap: 14px; overflow: visible; padding-right: 0; mask-image: none; -webkit-mask-image: none; } }
-  .skip { position: absolute; left: 16px; top: -60px; z-index: 20; padding: 8px 12px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 14px; text-decoration: none; }
-  .skip:focus { top: 10px; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;600&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main"><div class="wrap">
   <a class="brand" href="./">Logan Rosson</a>
-  <ul><li><a href="./#projects">Projects</a></li><li><a class="nav-about" href="about.html">About me</a></li></ul>
+  <ul><li><a href="./#projects">Projects</a></li><li><a href="about.html">About me</a></li></ul>
 </div></nav>
 
 <main id="main">
 <header class="case"><div class="wrap read">
-  <a class="back" href="./#projects">← Back to projects</a><br>
-  <span class="badge">Salesforce IDEAthon · Oct 2026 · Team of 3</span>
+  <a class="back" href="./#projects">← Projects</a>
+  <p class="meta">Salesforce IDEAthon, October 2026, team of three</p>
   <h1>Pronto: Account Takeover Response on Salesforce</h1>
   <p class="lead">Pronto is an online food-ordering marketplace, and our IDEAthon case asked what happens when a customer's account gets hijacked. In one week our team built a Salesforce solution that gets every hacked-account report to a real person on the Trust &amp; Safety team fast, and protects the customer while they wait.</p>
-  <div class="facts">
-    <div class="fact"><div class="k">Team Cloud 9</div><div class="v">Logan Rosson, Logan Riley &amp; Jung Ko</div></div>
-    <div class="fact"><div class="k">Built in</div><div class="v">One week, in a Salesforce Developer org</div></div>
-    <div class="fact"><div class="k">Presented</div><div class="v">Oct 2, 2026, 15 minutes live to judges</div></div>
-    <div class="fact"><div class="k">What we built</div><div class="v">A site, an AI agent, 10 flows and a dashboard</div></div>
-  </div>
-  <div class="tags"><span class="tag">Service Cloud</span><span class="tag">Experience Cloud</span><span class="tag">Agentforce</span><span class="tag">Flow Builder</span><span class="tag">Reports &amp; Dashboards</span></div>
+  <dl class="facts">
+    <div><dt>Team Cloud 9</dt><dd>Logan Rosson, Logan Riley &amp; Jung Ko</dd></div>
+    <div><dt>Built in</dt><dd>One week, in a Salesforce Developer org</dd></div>
+    <div><dt>Presented</dt><dd>Oct 2, 2026, 15 minutes live to judges</dd></div>
+    <div><dt>What we built</dt><dd>A site, an AI agent, 10 flows and a dashboard</dd></div>
+  </dl>
+  <p class="stack">Service Cloud, Experience Cloud, Agentforce, Flow Builder, Reports &amp; Dashboards</p>
 </div></header>
 
 <div class="wrap read">
@@ -161,12 +72,7 @@
 
   <section>
     <h2>What we built</h2>
-    <div class="pills">
-      <div class="pill"><b>1</b><span>customer site with a no-login report form</span></div>
-      <div class="pill"><b>6</b><span>subagents behind one Agentforce agent</span></div>
-      <div class="pill"><b>10</b><span>custom flows</span></div>
-      <div class="pill"><b>1</b><span>Trust &amp; Safety dashboard</span></div>
-    </div>
+    <p class="tally">One customer site with a no-login report form, one Agentforce agent with six subagents behind it, ten custom flows and one Trust &amp; Safety dashboard.</p>
 
     <h3>A way to report without logging in</h3>
     <p>We built the customer site in Experience Cloud with an Account Security page. A locked-out customer picks what happened, leaves their name and an email they can still reach, and sends it. The form is a screen flow, so every submission creates an Account Security case right away, shows the customer their case number, and emails them a confirmation.</p>
@@ -216,30 +122,31 @@
       <img src="img/pronto-case-by-agentforce.webp" width="1568" height="677" loading="lazy" alt="Salesforce case record titled Agentforce escalation: customer could not be verified (possible account takeover), with case details and status fields.">
       <figcaption>A case our agent opened on its own: origin Agentforce, owned by Trust &amp; Safety, refunds already frozen.</figcaption>
     </figure>
-    <div class="callout">All cases are test data our team created. The Developer org this ran in is being retired, so every screenshot here was taken from the live org on October 2, 2026.</div>
+    <p class="note">All cases are test data our team created. The Developer org this ran in is being retired, so every screenshot here was taken from the live org on October 2, 2026.</p>
   </section>
 
   <section>
     <h2>Presenting it</h2>
     <p>We presented Pronto to a panel of judges in a 15-minute live session. For the demo we started a chat on our public site, asked "Where is my order?" and gave a customer's email. Then we opened the two flows behind the answer, Identify Customer By Email and Get Orders By Contact, so the judges could see how an email leads to the right customer and their orders without the agent ever asking for a password.</p>
-    <div class="next">
-      <a class="btn primary" href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Floganrosson%2Fpronto-salesforce-ideathon%2Fmain%2Fpresentation%2FPronto_IDEAthon_Deck.pptx" target="_blank" rel="noopener">View the slides</a>
-      <a class="btn" href="https://github.com/loganrosson/pronto-salesforce-ideathon" target="_blank" rel="noopener">All screenshots on GitHub</a>
-      <a class="btn" href="./#projects">← All projects</a>
-    </div>
+    <p class="next">
+      <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2Floganrosson%2Fpronto-salesforce-ideathon%2Fmain%2Fpresentation%2FPronto_IDEAthon_Deck.pptx" target="_blank" rel="noopener">View the slides</a>
+      <a href="https://github.com/loganrosson/pronto-salesforce-ideathon" target="_blank" rel="noopener">All screenshots on GitHub</a>
+      <a href="chatbot-qa.html">Next: QA testing a Telegram support chatbot</a>
+      <a href="./#projects">All projects</a>
+    </p>
   </section>
 
 </div>
 </main>
 
 <footer id="contact"><div class="wrap">
-  <div class="btns">
-    <a class="btn primary" href="mailto:loganrosson@gmail.com">loganrosson@gmail.com</a>
-    <a class="btn" href="Logan_Rosson_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-    <a class="btn" href="https://www.linkedin.com/in/logan-rosson" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="https://github.com/loganrosson" target="_blank" rel="noopener">GitHub</a>
-  </div>
-  Salt Lake City, UT
+  <p class="hello"><a href="mailto:loganrosson@gmail.com">loganrosson@gmail.com</a></p>
+  <p class="foot-links">
+    <a href="Logan_Rosson_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    <a href="https://www.linkedin.com/in/logan-rosson" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/loganrosson" target="_blank" rel="noopener">GitHub</a>
+  </p>
+  <p>Salt Lake City, UT</p>
 </div></footer>
 </body>
 </html>

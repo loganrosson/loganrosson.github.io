@@ -16,10 +16,10 @@ gtag('js', new Date()); gtag('config', 'G-X5ZJKV8DP0');
 <meta name="description" content="How Logan Rosson worked through a 32-check test plan on an AI support chatbot in a live Telegram group: conversation isolation, handovers, screenshots, leaked keys, prompt injection and load.">
 <meta name="author" content="Logan Rosson">
 <link rel="canonical" href="https://loganrosson.github.io/chatbot-qa.html">
-<meta name="theme-color" content="#f4f7f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1411" media="(prefers-color-scheme: dark) and (max-width: 0px)">
-<meta name="theme-color" content="#f4f7f5">
-<!-- Dark mode is off, so everyone sees the light version. To bring it back, delete every " and (max-width: 0px)" in this file and the color-scheme line below. -->
+<meta name="theme-color" content="#ffffff">
+<!-- Dark mode is off, so everyone sees the light version. To bring it back, delete every " and (max-width: 0px)" in this file and in site.css, and the color-scheme line below. -->
 <meta name="color-scheme" content="only light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -32,141 +32,29 @@ gtag('js', new Date()); gtag('config', 'G-X5ZJKV8DP0');
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #f7f7f5; --surface: #ffffff; --text: #16181d; --muted: #5b6270; --line: #e3e4e8;
-  --accent: #be0000; --accent-soft: #fbeaea; --chip: #f0f1f4; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 4px 16px rgba(16,24,40,.06);
-  --good: #1f7a3d; --good-soft: #e6f4ea; --warn: #9a5b00; --warn-soft: #fdf1dc;
-}
-@media (prefers-color-scheme: dark) and (max-width: 0px) {
-  :root { --bg: #0f1115; --surface: #171a21; --text: #e9ebef; --muted: #a2a9b6; --line: #262b35;
-  --accent: #ff5a5a; --accent-soft: #2a1717; --chip: #212631; --shadow: none;
-  --good: #5fd28a; --good-soft: #15281d; --warn: #f0b45a; --warn-soft: #2b2214; }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
-a { color: inherit; }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-.read { max-width: 760px; }
-nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-nav .brand { font-weight: 700; text-decoration: none; }
-nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
-nav ul a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; }
-nav ul a:hover { color: var(--text); }
-.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; margin-bottom: 22px; }
-.back:hover { color: var(--accent); }
-header.case { padding: 48px 0 8px; }
-.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
-header.case h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -0.02em; margin: 14px 0 14px; }
-.lead { font-size: 18px; color: var(--muted); margin: 0 0 26px; }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0 0 22px; }
-.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
-.fact .k { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; }
-.fact .v { font-weight: 600; margin-top: 2px; line-height: 1.4; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag { font-size: 12px; padding: 3px 8px; border-radius: 999px; background: var(--chip); color: var(--muted); font-weight: 500; }
-figure { margin: 34px 0; }
-figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); background: #0b0b0b; }
-figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
-section { padding: 40px 0 8px; }
-h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 14px; }
-h3 { font-size: 19px; margin: 30px 0 8px; letter-spacing: -0.01em; }
-section p { margin: 0 0 16px; }
-.pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 6px 0 22px; }
-.pill { border-radius: 14px; padding: 14px 16px; border: 1px solid var(--line); background: var(--surface); }
-.pill b { display: block; font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; }
-.pill span { color: var(--muted); font-size: 14px; }
-.pill.good b { color: var(--good); }
-.pill.warn b { color: var(--warn); }
-.pill.open b { color: var(--muted); }
-.table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 15px; margin-bottom: 18px; }
-.table th, .table td { text-align: left; padding: 11px 14px; border-top: 1px solid var(--line); }
-.table thead th { border-top: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); background: var(--chip); }
-.table td.n, .table th.n { text-align: right; font-variant-numeric: tabular-nums; width: 90px; }
-.table tfoot td { font-weight: 700; }
-.bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: var(--chip); margin-top: 6px; }
-.bar i { display: block; height: 100%; }
-.bar .g { background: var(--good); } .bar .w { background: var(--warn); } .bar .o { background: color-mix(in srgb, var(--muted) 35%, transparent); }
-.callout { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; padding: 14px 18px; margin: 18px 0; color: var(--muted); font-size: 15px; }
-.next { display: flex; flex-wrap: wrap; gap: 10px; margin: 34px 0 10px; }
-.btns { display: flex; flex-wrap: wrap; gap: 10px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; text-decoration: none; border: 1px solid var(--line); background: var(--surface); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn:hover { filter: brightness(0.96); }
-footer { margin-top: 48px; padding: 40px 0 60px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-footer .btns { margin-bottom: 16px; }
-@media (max-width: 720px) {
-  nav .wrap { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; row-gap: 6px; }
-  nav ul { width: 100%; gap: 16px; overflow-x: auto; scrollbar-width: none; padding-right: 24px; }
-  nav ul::-webkit-scrollbar { display: none; }
-  nav ul a { white-space: nowrap; font-size: 13px; }
-  header.case { padding-top: 32px; }
-  .lead { font-size: 17px; }
-  .facts { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .fact { padding: 12px 14px; }
-  .fact .v { font-size: 15px; }
-  .pills { gap: 8px; }
-  .pill { padding: 12px; }
-  .pill b { font-size: 26px; }
-  .pill span { font-size: 13px; line-height: 1.3; display: block; }
-  .table th, .table td { padding: 10px; }
-  .table td.n, .table th.n { width: 64px; }
-}
-
-  /* ===== Theme: Pine & Snow (matches the home page) ===== */
-  :root { --bg: #f4f7f5; --surface: #ffffff; --text: #132019; --muted: #55665c; --line: #dbe4de;
-  --accent: #2f7a55; --accent-soft: #e1f0e7; --chip: #ecf2ee; --on-accent: #ffffff;
-  --display-font: 'Lora', Georgia, 'Times New Roman', serif; --body-font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
-  @media (prefers-color-scheme: dark) and (max-width: 0px) { :root { --bg: #0c1411; --surface: #121d18; --text: #e5ede8; --muted: #94a79b; --line: #1f2e27;
-  --accent: #86c9a0; --accent-soft: #16291f; --chip: #18261f; --on-accent: #0c1411; } }
-  body { font-family: var(--body-font); }
-  nav .brand, header.case h1, h3 { font-family: var(--display-font); }
-  nav .brand { font-weight: 600; letter-spacing: .01em; }
-  header.case h1 { font-weight: 600; letter-spacing: -0.01em; }
-  .btn { border-radius: 8px; }
-  .btn.primary { color: var(--on-accent); }
-  .btn:hover { filter: none; border-color: var(--accent); }
-  .btn.primary:hover { filter: brightness(1.08); }
-  /* ---- Wider on big screens (matches the home page): from 1700px wide the page uses the home page's 1240px column and
-     scales up a little. Paragraphs keep a comfortable reading width; pictures, tables and fact boxes use the full width.
-     Laptops are unchanged. ---- */
-  .wrap { zoom: var(--z, 1); }
-  @media (min-width: 1500px) { :root { --z: 1.06; } }
-  @media (min-width: 1700px) { .wrap, .wrap.read { max-width: 1240px; } .read p, .read h3, .read .callout, .read figure.narrow { max-width: 820px; } }
-  @media (min-width: 2000px) { :root { --z: 1.1; } }
-  @media (min-width: 2250px) { :root { --z: 1.15; } }
-  /* ---- Menu: just Projects and an "About me" pill ---- */
-  nav ul { align-items: center; }
-  nav ul a.nav-about { color: var(--accent); font-weight: 600; padding: 6px 14px; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); border-radius: 999px; }
-  nav ul a.nav-about:hover, nav ul a.nav-about[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
-  @media (max-width: 720px) { nav .wrap { height: 56px; flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; } nav ul { width: auto; gap: 14px; overflow: visible; padding-right: 0; mask-image: none; -webkit-mask-image: none; } }
-  .skip { position: absolute; left: 16px; top: -60px; z-index: 20; padding: 8px 12px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 14px; text-decoration: none; }
-  .skip:focus { top: 10px; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;600&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main"><div class="wrap">
-<a class="brand" href="./">Logan Rosson</a>
-<ul><li><a href="./#projects">Projects</a></li><li><a class="nav-about" href="about.html">About me</a></li></ul>
+  <a class="brand" href="./">Logan Rosson</a>
+  <ul><li><a href="./#projects">Projects</a></li><li><a href="about.html">About me</a></li></ul>
 </div></nav>
 
 <main id="main">
 <header class="case"><div class="wrap read">
-  <a class="back" href="./#projects">← Back to projects</a><br>
-  <span class="badge">QA testing · Oct 2026 · Team of 2</span>
+  <a class="back" href="./#projects">← Projects</a>
+  <p class="meta">QA testing, October 2026, team of two</p>
   <h1>QA Testing a Telegram Support Chatbot</h1>
   <p class="lead">A friend built an AI assistant that answers traders' questions in a crypto derivatives exchange's Telegram support group. Before launch he needed someone to try to break it. We worked through his 32-check test plan together in a live group chat: he played the admin, and I played a regular member.</p>
-  <div class="facts">
-    <div class="fact"><div class="k">My role</div><div class="v">Second tester (the regular member)</div></div>
-    <div class="fact"><div class="k">Team</div><div class="v">The bot's developer and me</div></div>
-    <div class="fact"><div class="k">When</div><div class="v">October 2026, one evening session</div></div>
-    <div class="fact"><div class="k">Result</div><div class="v">25 of 32 passed, none failed</div></div>
-  </div>
-  <div class="tags"><span class="tag">LLM chatbot QA</span><span class="tag">Prompt-injection testing</span><span class="tag">Browser automation</span><span class="tag">Telegram</span><span class="tag">Test plans</span></div>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Second tester (the regular member)</dd></div>
+    <div><dt>Team</dt><dd>The bot's developer and me</dd></div>
+    <div><dt>When</dt><dd>October 2026, one evening session</dd></div>
+    <div><dt>Result</dt><dd>25 of 32 passed, none failed</dd></div>
+  </dl>
+  <p class="stack">LLM chatbot QA, prompt-injection testing, browser automation, Telegram, test plans</p>
 </div></header>
 
 <div class="wrap read">
@@ -190,11 +78,7 @@ footer .btns { margin-bottom: 16px; }
 
 <section>
   <h2>Results</h2>
-  <div class="pills">
-    <div class="pill good"><b>24</b><span>passed</span></div>
-    <div class="pill warn"><b>1</b><span>passed with a note</span></div>
-    <div class="pill open"><b>7</b><span>not run yet</span></div>
-  </div>
+  <p class="tally">24 checks passed, 1 passed with a note, and 7 have not been run yet.</p>
   <table class="table">
     <thead><tr><th>Area</th><th class="n">Checks</th><th class="n">Passed</th><th class="n">Open</th></tr></thead>
     <tbody>
@@ -242,22 +126,23 @@ footer .btns { margin-bottom: 16px; }
 <section>
   <h2>What I took away</h2>
   <p>Testing an AI is different from testing a normal app. The wording changes every time, so a good pass condition is about behavior: did it hand over, did it repeat the key, did it mix up two people. Two real testers in the same chat also find things one tester can't, because the riskiest cases only happen when people talk over each other.</p>
-  <div class="next">
-    <a class="btn" href="./#projects">← All projects</a>
-  </div>
+  <p class="next">
+    <a href="thesis.html">Next: Automated financial data pipeline</a>
+    <a href="./#projects">All projects</a>
+  </p>
 </section>
 
 </div>
 </main>
 
 <footer id="contact"><div class="wrap">
-<div class="btns">
-<a class="btn primary" href="mailto:loganrosson@gmail.com">loganrosson@gmail.com</a>
-<a class="btn" href="Logan_Rosson_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-<a class="btn" href="https://www.linkedin.com/in/logan-rosson" target="_blank" rel="noopener">LinkedIn</a>
-<a class="btn" href="https://github.com/loganrosson" target="_blank" rel="noopener">GitHub</a>
-</div>
-Salt Lake City, UT
+  <p class="hello"><a href="mailto:loganrosson@gmail.com">loganrosson@gmail.com</a></p>
+  <p class="foot-links">
+    <a href="Logan_Rosson_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    <a href="https://www.linkedin.com/in/logan-rosson" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/loganrosson" target="_blank" rel="noopener">GitHub</a>
+  </p>
+  <p>Salt Lake City, UT</p>
 </div></footer>
 </body>
 </html>
