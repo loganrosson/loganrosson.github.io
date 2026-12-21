@@ -143,5 +143,124 @@
   fig.addEventListener('mouseenter',function(){ clearInterval(timer); }); fig.addEventListener('mouseleave',play);
 })();
 </script>
+<script>
+/* A little red plane, now and then. Each flight takes one of ten routes at random (never the same one twice in a
+   row): glides, loops, a dive behind the campus photo, a pass behind the portrait and so on. The routes are worked
+   out from where the portrait, the text and the photo sit, so they keep their shape at any width. It flies on a layer behind the page, so photos
+   hide it and text stays on top. It flies a couple of seconds after the page opens, then about once a minute while
+   this part of the page is on screen. Off on phones and for anyone who prefers less motion. */
+(function(){
+  var main=document.getElementById('main'), face=document.querySelector('.about-head img'),
+      from=document.querySelector('.about-head .from'), h2=null;
+  document.querySelectorAll('main h2').forEach(function(h){ if(/working on/i.test(h.textContent)) h2=h; });
+  var photo=h2&&h2.closest('section').querySelector('figure.side img');
+  if(!main||!face||!from||!h2||!photo||!window.matchMedia) return;
+  var ok=matchMedia('(min-width: 721px) and (prefers-reduced-motion: no-preference)');
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.createElementNS(NS,'svg'); svg.setAttribute('class','flight'); svg.setAttribute('aria-hidden','true');
+  svg.innerHTML='<path class="route" fill="none" stroke="none"/>'+
+    '<g class="plane"><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">'+
+      '<path class="red" d="M-27 -2.5C-29 -7 -30.5 -11 -30 -14C-27.5 -14 -25 -12.5 -20.5 -4.5Z"/>'+
+      '<path class="red" d="M-33.5 -.5C-30 -1.8 -24 -1.8 -20.5 -.5C-24 .9 -30 .9 -33.5 -.5Z"/>'+
+      '<path d="M4 6L7.5 12.5M11 6L7.5 12.5"/><circle class="paper" cx="7.5" cy="13" r="2.4"/>'+
+      '<rect class="red" x="-7" y="2.8" width="25" height="3.6" rx="1.8"/>'+
+      '<path class="red" d="M-28 -2.5C-20 -5.5 -2 -7.5 12 -6.5C17 -6 20 -4.5 21 -3V3C20 4.5 17 6 12 6.5C-2 7.5 -20 4.5 -28 1.5Z"/>'+
+      '<path class="stripe" d="M-19 -.4H9" stroke-width="1.4"/>'+
+      '<circle class="ink" cx="-11.5" cy="-8.4" r="2.5"/><path d="M-8.6 -6.6L-7.4 -10"/>'+
+      '<path d="M-2.5 -12.5V-6.3M13 -12.5V-6.3"/>'+
+      '<rect class="red" x="-8" y="-16.5" width="27" height="4" rx="2"/>'+
+      '<path class="ink" d="M19.5 -4.6C21.5 -4.2 23 -3 23 0C23 3 21.5 4.2 19.5 4.6Z"/>'+
+    '</g><ellipse class="prop" cx="24" cy="0" rx="1.3" ry="11"/><circle class="ink" cx="23.8" cy="0" r="1.1"/></g>';
+  main.insertBefore(svg, main.firstChild);
+  var route=svg.querySelector('.route'), plane=svg.querySelector('.plane'),
+      len=0, s=0, raf=0, wait=0, last=0, k=1, ang=0, flip=1, pick=0, prev=-1, seen=false, due=false;
+
+  function box(el){ var r=el.getBoundingClientRect(), m=main.getBoundingClientRect();
+    return { l:r.left-m.left, t:r.top-m.top, r:r.right-m.left, b:r.bottom-m.top, w:r.width, h:r.height }; }
+  function f(n){ return n.toFixed(1); }
+  function cl(v,a,b){ return Math.max(a, Math.min(b, v)); }
+  /* a smooth curve through a list of points (Catmull-Rom as Bezier curves) */
+  function seg(p){ var d=''; for(var i=0;i<p.length-1;i++){ var a=p[i-1]||p[i], b=p[i], c=p[i+1], e=p[i+2]||c;
+    d+=' C'+f(b[0]+(c[0]-a[0])/6)+' '+f(b[1]+(c[1]-a[1])/6)+' '+f(c[0]-(e[0]-b[0])/6)+' '+f(c[1]-(e[1]-b[1])/6)+' '+f(c[0])+' '+f(c[1]); } return d; }
+  /* a round loop that starts and ends at its bottom point; dir 1 = flying right, -1 = flying left */
+  function loop(cx,cy,r,dir){ var q=.5523*r, X=function(o){ return f(cx+dir*o); }, Y=function(o){ return f(cy+o); };
+    return ' C'+X(q)+' '+Y(r)+' '+X(r)+' '+Y(q)+' '+X(r)+' '+Y(0)+' C'+X(r)+' '+Y(-q)+' '+X(q)+' '+Y(-r)+' '+X(0)+' '+Y(-r)+
+           ' C'+X(-q)+' '+Y(-r)+' '+X(-r)+' '+Y(-q)+' '+X(-r)+' '+Y(0)+' C'+X(-r)+' '+Y(q)+' '+X(-q)+' '+Y(r)+' '+X(0)+' '+Y(r); }
+  function join(parts){ var d=''; parts.forEach(function(x){ if(x.loop) d+=loop.apply(null, x.loop);
+    else { if(!d) d='M'+f(x[0][0])+' '+f(x[0][1]); d+=seg(x); } }); return d; }
+
+  /* Ten routes. Each is built from where the portrait (P), the "Where I'm from" text (T), the "What I'm working on"
+     heading (H) and the campus photo (F) sit. Open spaces: the strip above the portrait, the band between the portrait
+     and that heading, the room above the photo, the gap between the portrait and the text, and the side margins.
+     flip -1 turns the plane over for routes flown right to left, so it stays right side up. */
+  var routes=[
+    function(g){ var r=cl(.42*g.room,34,84), cx=g.F.l+.3*g.F.w, yb=g.yR+r, sy=yb-.35*cl(g.bh,60,140);   /* glide in, loop above the photo, behind it and away */
+      return [1,[[-90,sy],[.45*cx,sy+.15*(yb-sy)],[cx-1.6*r,yb],[cx,yb]],{loop:[cx,g.yR,r,1]},
+        [[cx,yb],[cx+1.6*r,yb],[g.F.l+.6*g.F.w,g.F.t+.3*g.F.h],[g.F.r+.5*g.rM,g.F.t-.05*g.F.h],[g.W+90,g.F.t-.3*g.F.h]]]; },
+    function(g){ return [-1,[[g.W+90,g.yR-.2*g.room],[g.F.r-.15*g.F.w,g.yR],[g.F.l+.2*g.F.w,g.yB+.1*g.bh],   /* the long way back, right to left */
+        [g.P.r-.1*g.P.w,g.yB],[g.P.l+.3*g.P.w,g.yB+.15*g.bh],[-90,g.yB-.3*g.bh]]]; },
+    function(g){ var y=.5*g.top, a=Math.min(18,.25*g.top);                                            /* a quick, high fly-by */
+      return [1,[[-90,y],[.22*g.W,y-a],[.45*g.W,y+.6*a],[.7*g.W,y-.8*a],[g.W+90,y]]]; },
+    function(g){ var x=g.P.r+.5*g.gap;                                                                  /* behind the portrait, then up and out */
+      return [1,[[-90,g.P.t+.62*g.P.h],[.5*g.lM,g.P.t+.6*g.P.h],[g.P.l+.5*g.P.w,g.P.t+.55*g.P.h],[x,g.P.t+.3*g.P.h],
+        [x+.2*g.gap,.5*g.top],[g.T.l+.4*(g.W-g.T.l),.32*g.top],[g.W+90,.25*g.top]]]; },
+    function(g){ var x=g.P.r+.5*g.gap;                                                                  /* high, then a dive behind the photo */
+      return [1,[[-90,.45*g.top],[g.P.l+.5*g.P.w,.45*g.top],[x,g.P.t+.15*g.P.h],[x+.1*g.gap,g.P.b],
+        [g.F.l+.35*g.F.w,g.F.t+.45*g.F.h],[g.F.r-.1*g.F.w,g.F.t+.15*g.F.h],[g.F.r+.5*g.rM,g.F.t-.25*g.F.h],[g.W+90,g.F.t-.6*g.F.h]]]; },
+    function(g){ var r=cl(.45*g.bh,28,70), cx=g.P.l+.55*g.P.w, yb=g.H.t-.12*g.bh;                     /* a loop under the portrait */
+      return [1,[[-90,yb-.4*g.bh],[.5*g.lM,yb-.1*g.bh],[cx-1.6*r,yb],[cx,yb]],{loop:[cx,yb-r,r,1]},
+        [[cx,yb],[cx+1.6*r,yb],[g.F.l+.4*g.F.w,g.F.t+.2*g.F.h],[g.F.r+.5*g.rM,g.F.t+.05*g.F.h],[g.W+90,g.F.t-.15*g.F.h]]]; },
+    function(g){ return [-1,[[g.W+90,g.P.t+.15*g.P.h],[g.W-.45*g.rM,g.P.t+.45*g.P.h],[g.F.r-.2*g.F.w,g.yR],   /* an S down from the right */
+        [g.P.r+.5*g.gap,g.yB],[g.P.l+.35*g.P.w,g.yB+.2*g.bh],[-90,g.yB-.15*g.bh]]]; },
+    function(g){ var r=cl(.42*Math.min(g.bh,160),28,70), cx=.5*(g.P.r+g.F.l), yb=g.H.t-.1*g.bh;          /* out from behind the photo, a loop, away left */
+      return [-1,[[g.F.l+.55*g.F.w,g.F.t+.5*g.F.h],[g.F.l+.15*g.F.w,g.F.t+.3*g.F.h],[cx+1.6*r,yb],[cx,yb]],{loop:[cx,yb-r,r,-1]},
+        [[cx,yb],[cx-1.6*r,yb],[g.P.l+.4*g.P.w,g.yB+.1*g.bh],[-90,g.yB-.2*g.bh]]]; },
+    function(g){ var x=.5*g.lM;                                                                         /* drops in from behind the menu bar */
+      return [1,[[x,-70],[x,.5*g.top],[x+.1*g.lM,g.P.t+.5*g.P.h],[.8*g.lM,g.P.b+.2*g.bh],[g.P.l+.5*g.P.w,g.yB+.15*g.bh],
+        [g.P.r+.5*g.gap,g.yB],[g.F.l+.4*g.F.w,g.F.t+.3*g.F.h],[g.F.r+.5*g.rM,g.F.t+.05*g.F.h],[g.W+90,g.F.t-.2*g.F.h]]]; },
+    function(g){ var x=g.P.r+.5*g.gap;                                                                  /* in from the right, up the gap, gone behind the menu bar */
+      return [-1,[[g.W+90,g.yR+.1*g.room],[g.F.r-.25*g.F.w,g.yR],[x+.6*g.gap,g.yB-.2*g.bh],[x,g.P.b-.2*g.P.h],
+        [x,g.P.t+.3*g.P.h],[x-.1*g.gap,.3*g.top],[x,-80]]]; }
+  ];
+
+  function geo(){ var W=main.clientWidth, P=box(face), T=box(from), H=box(h2), F=box(photo);
+    var bh=Math.max(60, H.t-P.b), room=Math.max(50, F.t-T.b);
+    return { W:W, P:P, T:T, H:H, F:F, bh:bh, room:room, yB:P.b+.5*bh, yR:T.b+.5*room,
+      top:Math.max(40, P.t), lM:Math.max(20, P.l), rM:Math.max(24, W-F.r), gap:Math.max(30, T.l-P.r) }; }
+  function layout(){
+    var g=geo(), out=routes[pick](g);
+    flip=out[0]; k=cl(g.P.w/420,.85,1.25);
+    svg.setAttribute('width', g.W); svg.setAttribute('height', Math.ceil(g.F.b+20));
+    var keep=len?s/len:0; route.setAttribute('d', join(out.slice(1))); len=route.getTotalLength(); s=keep*len; draw(true);
+  }
+  function heading(at){ var a=route.getPointAtLength(Math.max(0, at-6)), b=route.getPointAtLength(Math.min(len, at+6));
+    return Math.atan2(b.y-a.y, b.x-a.x)*180/Math.PI; }
+  function draw(snap){
+    var p=route.getPointAtLength(s), want=heading(s), d=((want-ang+540)%360)-180;
+    ang=snap?want:ang+d*.35;   /* ease the nose round instead of snapping it */
+    plane.setAttribute('transform','translate('+p.x.toFixed(2)+' '+p.y.toFixed(2)+') rotate('+ang.toFixed(2)+') scale('+k.toFixed(3)+' '+(flip*k).toFixed(3)+')');
+  }
+  function frame(t){
+    var dt=Math.min(.04,(t-(last||t))/1000); last=t;
+    var climb=Math.sin(ang*Math.PI/180);           /* + when diving, - when climbing */
+    s+=dt*k*210*(1+.32*climb);                     /* a touch faster downhill, slower uphill */
+    if(s>=len){ s=len; draw(); raf=0; last=0; plane.style.visibility='hidden'; schedule(60000); return; }
+    draw(); raf=requestAnimationFrame(frame);
+  }
+  function fly(){ wait=0; if(!ok.matches) return; if(!seen){ due=true; return; }
+    do { pick=Math.floor(Math.random()*routes.length); } while(pick===prev&&routes.length>1); prev=pick;
+    due=false; len=0; s=0; layout(); plane.style.visibility='visible'; raf=requestAnimationFrame(frame); }
+  function schedule(ms){ clearTimeout(wait); wait=setTimeout(fly, ms); }
+  function stop(){ cancelAnimationFrame(raf); clearTimeout(wait); raf=0; wait=0; last=0; plane.style.visibility='hidden'; }
+  function start(){ stop(); if(!ok.matches) return; layout(); schedule(2000); }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){ seen=e[0].isIntersecting; if(seen&&due&&!raf) schedule(600); }).observe(svg);
+  } else seen=true;
+  var timer; function relayout(){ clearTimeout(timer); timer=setTimeout(function(){ if(ok.matches) layout(); }, 120); }
+  if('ResizeObserver' in window) new ResizeObserver(relayout).observe(main); else addEventListener('resize', relayout);
+  (ok.addEventListener?ok.addEventListener('change',start):ok.addListener(start));
+  if(document.readyState==='complete') start(); else addEventListener('load', start);
+})();
+</script>
 </body>
 </html>

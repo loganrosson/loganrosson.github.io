@@ -299,6 +299,17 @@ body.notfound footer { padding: 28px 0 40px; }
   .about .about-head { grid-template-columns: minmax(0, 1fr) clamp(320px, 33%, 380px); }
   .about .split.has-photo { grid-template-columns: minmax(0, 1fr) clamp(320px, 33%, 380px); }
 }
+/* About: the little red plane. Its layer sits behind everything else in <main>, so the photos hide it and text reads over it. */
+.about main { position: relative; isolation: isolate; }
+.about .flight { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; overflow: visible; color: #2b1a16; shape-rendering: geometricPrecision; }
+.about .flight .plane { visibility: hidden; }
+.about .flight .red { fill: #d4372a; }
+.about .flight .stripe { stroke: #fbe9dc; }
+.about .flight .ink { fill: currentColor; }
+.about .flight .paper { fill: var(--bg); }
+.about .flight .prop { fill: currentColor; opacity: .45; transform-box: fill-box; transform-origin: center; animation: prop .14s linear infinite; }
+@keyframes prop { 50% { transform: scaleY(.18); } }
+@media (max-width: 720px), (prefers-reduced-motion: reduce) { .about .flight { display: none; } }
 /* ---- About, editorial layout: big name beside the portrait, sections alternate sides with large photos,
    and fun facts become a ruled list. ---- */
 .about main { overflow-x: clip; }
